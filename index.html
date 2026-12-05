@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b5e">
+  <meta name="description" content="输入分子式、SMILES、常用名称、CAS 号或摩尔质量，计算反应投料、产物理论产量与分离收率。">
+  <title>ChemDose · 反应投料计算器</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTIiIGZpbGw9IiMxNTRENDMiLz4KICA8cGF0aCBkPSJNMTQgMjljMyAwIDUtMiA5LTIgNSAwIDcgMiAxMSAybDMgNmEyIDIgMCAwIDEtMiAzSDEzYTIgMiAwIDAgMS0yLTN6IiBmaWxsPSIjOENFMEI1Ii8+CiAgPHBhdGggZD0iTTE4IDEwaDEybS0xMCAwdjEwbC05IDE1YTIgMiAwIDAgMCAyIDNoMjJhMiAyIDAgMCAwIDItM2wtOS0xNVYxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjdGRkY5IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTI0IDI0aDRtLTQgNmg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNGN0ZGRjkiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==">
+  <style>
+@charset "UTF-8";
+:root{--ink:#192e2b;--muted:#697976;--line:#dfe7e4;--green:#176b5b;--green-dark:#125446;--green-soft:#edf6f2;--page:#f7f9f8;--white:#fff;--amber:#987223;--red:#b54b42;--shadow:0 3px 14px #193e2c04;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-size:16px;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:var(--page)}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default}a{color:var(--green);text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #5caa96;outline-offset:3px}input,select{min-width:0;color:var(--ink);border:1px solid #d9e2de;border-radius:6px;background:white;height:39px;padding:8px 10px;font-size:.9375rem;transition:border-color .15s,box-shadow .15s}input:hover,select:hover{border-color:#a9bcb4}input:focus,select:focus{outline:none;border-color:#2a8b72;box-shadow:0 0 0 3px #2a8b7214}input::placeholder{color:#95a19d;font-size:.875rem}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}select{appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23697976'%3E%3Cpath d='m4 5 3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}h1,h2,p{margin:0}h2{font-size:1rem;font-weight:650}button{color:inherit}button .sr-only,.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}.site-header{height:76px;border-bottom:1px solid var(--line);background:white}.header-inner{max-width:1360px;margin:auto;padding:0 40px;height:100%;display:flex;align-items:center;gap:60px}.brand{display:flex;align-items:center;gap:10px;font-size:1.5rem;color:var(--ink);font-weight:730;letter-spacing:-.9px}.brand-icon{display:block;width:32px;height:32px;flex:none}.brand-light{font-weight:450;color:var(--green)}nav{align-self:stretch;display:flex;gap:32px;align-items:stretch}nav a,.nav-link{font-size:.9375rem;display:flex;align-items:center;color:var(--muted);border:0;background:none;padding:0;position:relative}.nav-active{color:var(--green);font-weight:650}.nav-active:after{content:"";height:3px;background:var(--green);position:absolute;bottom:0;width:100%;border-radius:3px 3px 0 0}.local-label{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:.875rem;color:var(--muted)}.local-label svg{width:15px;height:15px}main{max-width:1360px;margin:auto;padding:40px 40px 24px}.intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:29px}.eyebrow{font-size:.75rem;letter-spacing:1.65px;color:var(--green);font-weight:650;margin-bottom:10px}h1{font-size:2rem;letter-spacing:-1px;font-weight:680;display:flex;align-items:center;gap:13px}.version{font-size:.75rem;letter-spacing:0;color:var(--green);font-weight:500;background:#e7f0eb;border:1px solid #d7e6de;border-radius:5px;padding:4px 7px}.intro-copy{font-size:.9375rem;color:var(--muted);margin-top:10px;line-height:1.7}.intro-actions{display:flex;gap:10px;margin-top:28px}.button{border:1px solid #d9e2de;background:white;border-radius:7px;min-height:39px;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.875rem;font-weight:550;white-space:nowrap;box-shadow:0 1px 2px #172a1c03;transition:background .15s,border-color .15s,transform .15s}.button:hover{background:#f2f7f4;border-color:#bacfc4}.button:active{transform:translateY(1px)}.button.primary{background:var(--green);border-color:var(--green);color:white}.button.primary:hover{background:var(--green-dark);border-color:var(--green-dark)}.button svg{width:16px;height:16px}.card{border:1px solid var(--line);background:white;border-radius:12px;box-shadow:var(--shadow)}.reaction-card{overflow:hidden;margin-bottom:16px}.card-heading{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 0}.heading-label{display:flex;align-items:center;gap:9px}.section-icon{color:var(--green);font-size:1.4rem;line-height:1}.pill{font-size:.75rem;padding:3px 7px;border-radius:4px;font-weight:500}.pill.neutral{color:#77837f;background:#f1f4f2}.text-button{border:0;background:none;padding:5px 0;color:var(--green);font-size:.875rem}.text-button:hover{text-decoration:underline}.reaction-name{font-size:.875rem;color:var(--muted);padding:10px 22px 0}.scheme{max-width:900px;margin:10px auto 14px;padding:6px 24px 0;display:grid;grid-template-columns:1fr minmax(220px,1.1fr) 1fr;gap:24px;align-items:center;min-height:112px}.scheme-side{text-align:center;font-size:1.2rem;font-weight:550;letter-spacing:.2px;line-height:1.65;overflow-wrap:anywhere}.scheme-center{text-align:center;color:var(--green);display:flex;flex-direction:column;align-items:center;gap:6px}.reaction-arrow{height:17px;width:100%;max-width:270px;stroke-width:1.7}.scheme-catalysts{font-size:.875rem;min-height:18px;line-height:1.6;overflow-wrap:anywhere}.scheme-conditions{font-size:.875rem;color:var(--muted);min-height:18px;line-height:1.6;overflow-wrap:anywhere}.scheme-note{font-size:.875rem;color:var(--muted);text-align:center;margin:0 22px 15px;white-space:pre-wrap;overflow-wrap:anywhere}.scheme-note:empty{display:none}.reaction-editor{padding:20px 22px 22px;background:#fbfcfb;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.5fr;gap:17px 20px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:.875rem;font-weight:550}.field input{width:100%}.field-hint{font-size:.75rem;color:var(--muted);line-height:1.5}.optional{font-size:.75rem;font-weight:400;color:var(--muted);margin-left:5px}.scale-card{display:flex;align-items:center;justify-content:space-between;padding:19px 22px;margin-bottom:23px;gap:25px}.scale-main{display:flex;align-items:center;gap:14px}.scale-symbol{width:43px;height:43px;border-radius:9px;background:var(--green-soft);display:grid;place-items:center;color:var(--green)}.scale-symbol svg{width:26px;height:26px;stroke-width:1.4}.scale-main p{font-size:.875rem;color:var(--muted);margin-top:5px;max-width:340px;overflow-wrap:anywhere}.scale-input{display:flex;align-items:center;gap:0;margin-left:25px;border:1px solid #b5cec2;border-radius:7px;overflow:hidden;min-width:190px;background:#fff}.scale-input input{width:116px;border:0;box-shadow:none;height:45px;font-size:1.25rem;font-weight:650;color:var(--green);padding:9px 13px;border-radius:0;font-variant-numeric:tabular-nums}.scale-input select{border:0;border-left:1px solid #e0e9e4;border-radius:0;height:29px;padding:4px 27px 4px 11px;font-size:.875rem;background-color:white;width:85px}.scale-summary{border-left:1px solid var(--line);padding-left:27px;display:flex;flex-direction:column;gap:7px;min-width:158px}.scale-summary span{font-size:.75rem;color:var(--muted)}.scale-summary strong{font-size:1.05rem;color:var(--green);font-weight:650;font-variant-numeric:tabular-nums}.scale-error{background:#fff4f2;border:1px solid #eecfc9;color:var(--red);border-radius:7px;padding:12px 16px;font-size:.875rem;margin:-9px 0 17px}.table-card{overflow:hidden}.table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:21px 22px 19px}.table-toolbar p{font-size:.875rem;color:var(--muted);margin-top:7px;line-height:1.6}.toggle-label{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--muted);white-space:nowrap;cursor:pointer}.toggle-label input{position:absolute;opacity:0;width:1px;height:1px}.switch{width:30px;height:17px;background:#dce5e0;border-radius:20px;position:relative;transition:background .2s}.switch:before{content:"";position:absolute;width:13px;height:13px;border-radius:100%;left:2px;top:2px;background:white;box-shadow:0 1px 2px #0001;transition:transform .2s}.toggle-label input:checked+.switch{background:var(--green)}.toggle-label input:checked+.switch:before{transform:translateX(13px)}.toggle-label input:focus-visible+.switch{outline:3px solid #5caa96;outline-offset:3px}.table-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c1d3c8 transparent}table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:1000px}thead{background:#fafcfb}th{padding:12px 8px 10px;font-size:.875rem;font-weight:550;color:#576a63;text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top}th span{display:block;font-size:.75rem;font-weight:400;color:#87948d;margin-top:5px}th.numeric{text-align:right}th.mass-heading{color:var(--green)}th.mass-heading span{color:#58927d}.col-ref{width:52px}.col-name{width:16%}.col-formula{width:19%}.col-mw{width:9%}.col-ratio{width:14%}.col-amount{width:10%}.col-mass{width:11%}.col-remove{width:41px}.col-purity{width:75px}.col-density{width:85px}.col-concentration{width:97px}.col-volume{width:100px}.advanced-col{display:none}body.show-advanced .advanced-col{display:table-cell}body.show-advanced col.advanced-col{display:table-column}body.show-advanced table{min-width:1330px}body.show-advanced .col-name{width:178px}body.show-advanced .col-formula{width:153px}body.show-advanced .col-mw{width:108px}body.show-advanced .col-ratio{width:147px}body.show-advanced .col-amount{width:93px}body.show-advanced .col-mass{width:103px}td{padding:14px 8px;vertical-align:top;border-bottom:1px solid #edf1ee}td.center,.center{text-align:center}td input{width:100%;height:37px;padding:8px;font-size:.875rem}td input[type=radio]{width:16px;height:16px;margin:11px 0 0;accent-color:var(--green);cursor:pointer;box-shadow:none}td .mw-input{font-variant-numeric:tabular-nums}td .mw-input:read-only{border-color:transparent;background:#f6f8f6;color:#4c6258}td .mw-mode{font-size:.75rem;margin-top:5px;color:#85968e;display:block;text-align:right}td .formula-input{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.875rem}td .formula-input::placeholder{font-family:inherit;font-size:.875rem}.ratio-input{display:flex;width:100%;border:1px solid #d9e2de;border-radius:6px;background:white}.ratio-input:focus-within{border-color:#2a8b72;box-shadow:0 0 0 3px #2a8b7214}.ratio-input input{border:0;box-shadow:none;min-width:0;width:50%;padding-right:2px}.ratio-input select{border:0;box-shadow:none;width:50%;height:35px;padding:7px 22px 7px 1px;background-position:right 5px center;font-size:.75rem;color:var(--muted);border-radius:0 6px 6px 0}.ratio-input.reference{background:#f6f8f6;border-color:transparent}.ratio-input.reference input,.ratio-input.reference select{background-color:#f6f8f6}.role-select{border:0;padding:0 18px 0 0;height:22px;font-size:.75rem;color:#6e7992;margin-top:3px;background-position:right 1px center;box-shadow:none;width:auto}.numeric-cell{text-align:right;font-variant-numeric:tabular-nums;padding-top:24px;font-size:.9375rem;color:#51665c;white-space:nowrap}.numeric-cell.mass{color:var(--green);font-size:1.0625rem;font-weight:650}.numeric-cell .mass-label{display:block;font-weight:400;font-size:.75rem;color:#7c8c83;margin-top:6px}.numeric-cell.error-result{font-weight:400;color:#a8b3ad}.group-row td{padding:13px 18px 11px;background:#fbfcfb;border-top:1px solid #e5ebe7;border-bottom:1px solid #e5ebe7}.group-inner{display:flex;align-items:center;justify-content:space-between}.group-name{font-size:.875rem;font-weight:620;display:flex;align-items:center;gap:8px}.group-indicator{width:5px;height:14px;border-radius:3px;background:#4d947c}.group-row.catalyst .group-indicator{background:#7c82aa}.group-row.additive .group-indicator{background:#bd9861}.group-count{display:grid;place-items:center;font-weight:400;font-size:.75rem;width:19px;height:19px;border-radius:5px;background:#eef2ef;color:#839087}.group-description{font-weight:400;font-size:.75rem;color:#8a9690;margin-left:6px}.add-row{padding:2px 0;border:0;background:none;font-size:.875rem;color:var(--green)}.add-row:hover{text-decoration:underline}.row-delete{margin-top:5px;border:0;background:none;color:#9aa8a0;padding:5px;display:grid;place-items:center;border-radius:5px}.row-delete:hover{background:#fff2f0;color:var(--red)}.row-delete svg{width:15px;height:15px}.row-error{font-size:.75rem;color:var(--red);line-height:1.55;margin-top:6px;overflow-wrap:anywhere}.row-error.incomplete{color:var(--amber)}input[aria-invalid=true]{border-color:#d79e96;background:#fffafa}.empty-row td{text-align:center;color:#8b9991;padding:20px;font-size:.875rem}.table-foot{display:flex;gap:8px;align-items:flex-start;padding:14px 20px;background:#fcfdfc}.info-mark{width:15px;height:15px;border:1px solid #a1b5a9;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-family:Georgia,serif;color:#789483;flex-shrink:0;margin-top:2px}.table-foot p{font-size:.75rem;color:#7d8d83;line-height:1.7}.advanced-note{font-size:.75rem;color:#7d8d83;line-height:1.7;padding:0 20px 15px;background:#fcfdfc}.result-bar{display:flex;align-items:center;justify-content:space-between;padding:20px 0 22px;gap:20px;border-bottom:1px solid var(--line)}.result-status{display:flex;align-items:center;gap:11px}.status-icon{width:29px;height:29px;border-radius:50%;background:#e7f2eb;color:var(--green);display:grid;place-items:center;font-size:.875rem}.result-status strong{display:block;font-size:.875rem;font-weight:600}.result-status>div>span{display:block;margin-top:5px;font-size:.75rem;color:var(--muted)}.result-status.incomplete .status-icon{color:var(--amber);background:#f7f0df}.export-actions{display:flex;gap:9px}.bottom-notes{font-size:.75rem;line-height:1.9;color:#829188;padding-top:19px}.bottom-notes strong{font-weight:550;color:#667e6f}footer{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px;padding-top:20px;font-size:.75rem;color:#9aa79f}.footer-brand{font-size:.875rem;font-weight:650;color:#70877a}.footer-brand span{font-size:.75rem;margin-left:13px;font-weight:400;color:#9aa79f}.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:13px 20px;border-radius:9px;background:#183e32;box-shadow:0 5px 20px #0002;color:white;z-index:10;max-width:calc(100% - 32px);font-size:.875rem;display:flex;gap:16px;align-items:center;line-height:1.5}.toast button{color:#b5e3c8;border:0;background:none;padding:0;font-size:.875rem;white-space:nowrap}dialog{width:min(640px,calc(100% - 32px));border:1px solid var(--line);border-radius:14px;padding:25px;color:var(--ink);box-shadow:0 18px 80px #173b362c;max-height:85vh}dialog::backdrop{background:#1c342c66;backdrop-filter:blur(2px)}.dialog-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.dialog-heading h2{font-size:1.125rem}.icon-button{border:0;background:none;color:var(--muted);font-size:1.6rem;line-height:1;padding:2px 5px;border-radius:5px}.help-content{font-size:.875rem;line-height:1.85;color:#5c7065}.help-content p{margin-bottom:14px}.help-content dt{font-weight:650;color:var(--ink);margin-top:13px}.help-content dd{margin-left:0}.formula-box{background:var(--green-soft);padding:14px;border-radius:7px;line-height:2;font-family:"SFMono-Regular",Consolas,monospace;font-size:.875rem;margin:18px 0;color:var(--green-dark)}.help-content .source-note{font-size:.75rem;color:#7b8d81;margin-top:20px}.source-note a{text-decoration:underline}.dialog-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}#replace-dialog{max-width:440px}#replace-message{font-size:.875rem;color:var(--muted);line-height:1.8}.print-meta{display:none}
+@media(min-width:1600px){main,.header-inner{max-width:1440px}}
+@media(max-width:1000px){main{padding:28px 24px 20px}.header-inner{padding:0 24px;gap:40px}.scale-input{margin-left:4px}.scale-summary{min-width:145px}.group-description{display:none}.intro-actions{gap:6px}.intro-actions .button{padding:8px 10px}.eyebrow{font-size:.75rem}.intro-copy{font-size:.875rem}h1{font-size:1.75rem}.table-toolbar{padding:18px}.scheme{gap:15px}.scheme-side{font-size:1.05rem}}
+@media(max-width:720px){.site-header{height:64px}.header-inner{padding:0 18px;gap:30px}.brand{font-size:1.25rem;gap:7px}.brand-icon{width:27px;height:27px}nav{gap:20px}nav a,.nav-link{font-size:.875rem}.local-label{display:none}main{padding:25px 16px 20px}.intro{display:block;margin-bottom:21px}.intro-actions{margin-top:17px}.intro-actions .button{padding:8px 13px}.eyebrow{letter-spacing:1.2px;font-size:.75rem}h1{font-size:1.7rem}.intro-copy{font-size:.875rem}.card-heading{padding:16px 16px 0}.reaction-name{padding:9px 16px 0;font-size:.875rem}.scheme{grid-template-columns:1fr minmax(95px,1fr) 1fr;gap:10px;padding:5px 14px 0;min-height:125px}.scheme-side{font-size:.9375rem}.scheme-catalysts,.scheme-conditions{font-size:.75rem}.reaction-editor{padding:17px 16px;grid-template-columns:1fr;gap:14px}.scale-card{padding:16px;align-items:stretch;gap:13px;flex-direction:column;margin-bottom:17px}.scale-main{gap:10px;flex-wrap:wrap}.scale-main>div:not(.scale-input){flex:1}.scale-main p{max-width:180px;font-size:.75rem}.scale-input{min-width:0;margin-left:0}.scale-input input{width:87px}.scale-input select{width:77px}.scale-symbol{display:none}.scale-summary{border-left:0;border-top:1px solid #edf1ee;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 0 0}.scale-summary strong{font-size:.9375rem}.table-toolbar{flex-direction:column;align-items:flex-start;gap:12px;padding:17px 16px}.table-toolbar p{font-size:.75rem}.table-scroll{background:linear-gradient(to left,#193e2c08,transparent 18px);background-attachment:local}.table-foot{padding:13px 16px}.table-foot p{font-size:.75rem}.result-bar{flex-direction:column;align-items:stretch;gap:17px;padding:18px 0}.export-actions{display:grid;grid-template-columns:auto 1fr 1.2fr;gap:7px}.export-actions .button{padding:9px 10px;font-size:.875rem}.bottom-notes{font-size:.75rem}.bottom-notes p+p{margin-top:6px}footer{align-items:flex-start;flex-direction:column;gap:10px;margin-top:21px;padding-top:5px}.footer-brand span{margin-left:10px}dialog{padding:20px}.help-content{font-size:.875rem}.formula-box{font-size:.75rem;overflow-x:auto;white-space:nowrap}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}.site-header,.intro-actions,.text-button,.reaction-editor,.toggle-label,.add-row,.row-delete,.export-actions,.toast,dialog,footer,.bottom-notes,.table-foot,.advanced-note{display:none!important}main{max-width:none;padding:0}.intro{margin-bottom:15px}h1{font-size:22px}.eyebrow,.intro-copy,.version{display:none}.card{box-shadow:none;border-color:#ccc;break-inside:avoid}.reaction-card{margin-bottom:10px}.scheme{min-height:85px;margin:0 auto 10px}.scale-card{padding:12px 18px;margin-bottom:12px}.scale-summary{border:0}.table-toolbar{padding:13px 16px}.table-toolbar p{display:none}.table-scroll{overflow:visible}.table-card{overflow:visible}table,body.show-advanced table{min-width:0;width:100%;table-layout:auto}.col-name,.col-formula,.col-mw,.col-ratio,.col-amount,.col-mass{width:auto}.col-ref,.col-remove{width:0}.col-ref,.col-remove,#reagent-table th:first-child,#reagent-table th:last-child,#reagent-table tr.data-row>td:first-child,#reagent-table tr.data-row>td:last-child{display:none}th{font-size:11px;padding:8px 5px}th span{font-size:10px}td{padding:9px 5px}td input{border:0!important;padding:0!important;background:none!important;height:auto!important;font-size:11px!important;box-shadow:none!important;appearance:none}td input[type=number]{appearance:textfield}td .mw-mode{display:none}.ratio-input{border:0!important;background:none!important;gap:3px}.ratio-input input{width:50px!important}.ratio-input select{appearance:none;background:none!important;border:0!important;height:auto!important;padding:0!important;font-size:10px!important;width:45px!important}.role-select{appearance:none;background:none!important;font-size:10px;height:auto}.numeric-cell{padding-top:9px;font-size:12px}.numeric-cell.mass{font-size:13px}.group-row td{padding:8px 12px}.group-name{font-size:12px}.group-description{display:none}.group-count{font-size:10px}.table-card{break-inside:auto}.data-row,.group-row{break-inside:avoid}.result-bar{padding:13px 0;border:0}.status-icon{display:none}.result-status strong{font-size:12px}.result-status>div>span{font-size:11px}.scale-error{margin:8px 0}.row-error{font-size:10px}.reaction-name{font-size:12px}.scheme-note{font-size:11px}.scheme-side{font-size:17px}.scheme-catalysts,.scheme-conditions{font-size:11px}}
+
+/* Compound recognition and product yield table. */
+.recognition-toolbar{display:flex;justify-content:space-between;gap:16px;padding:11px 22px;background:#f4f8f5;border-top:1px solid #e7eee8;font-size:.75rem;color:#73897a;line-height:1.7}.recognition-toolbar>div{display:flex;gap:13px;align-items:center}.recognition-toolbar>div:first-child{gap:8px}.recognition-toolbar .text-button{font-size:.75rem;white-space:nowrap}.recognition-tag{background:#e4efe7;color:#507b5c;padding:2px 6px;border-radius:4px;white-space:nowrap}.text-button:disabled{color:#899a8f;text-decoration:none}.compound-meta{margin-top:5px;display:flex;align-items:center}.input-type{height:23px;font-size:.75rem;width:100px;border:0;padding:1px 19px 1px 0;color:#71877a;background-position:right 3px center;box-shadow:none}.recognized-formula{font-size:.75rem;line-height:1.6;color:#4b8870;margin-top:3px;overflow-wrap:anywhere}.recognized-formula:empty{display:none}.recognized-formula.manual-recognition{color:#91805e}.compound-cell .row-error{margin-top:4px}.product-card{margin-top:22px;overflow:hidden}.product-title{display:flex;align-items:center;gap:9px}.product-mark{color:#567fa1;font-size:1.25rem}.product-card table,body.show-advanced .product-card table{min-width:1100px}.product-card .table-toolbar{padding-bottom:18px}.product-note{font-size:.75rem;line-height:1.7;color:#809087;padding:0 20px 15px;background:#fcfdfc}.product-data-row td{padding-top:17px;padding-bottom:15px}.product-data-row .numeric-cell{padding-top:27px}.product-data-row .theoretical-mass{font-weight:600}.isolated-input{display:flex;border:1px solid #c4d5ca;border-radius:6px;overflow:hidden}.isolated-input input{border:0;border-radius:0;box-shadow:none;padding-right:2px;width:67%}.isolated-input select{border:0;border-left:1px solid #e5ece6;border-radius:0;width:48px;flex-shrink:0;height:35px;padding:5px 18px 5px 5px;background-position:right 2px center;font-size:.75rem}.isolated-input:focus-within{border-color:#2a8b72;box-shadow:0 0 0 3px #2a8b7214}.yield-value{font-weight:650}.yield-note{display:block;font-size:.75rem;line-height:1.6;white-space:normal;font-weight:400;color:#8d9a91;margin-top:6px}.yield-over .yield-value,.yield-over .yield-note{color:#a87520}.names-intro{font-size:.875rem;color:var(--muted);line-height:1.7;margin-bottom:16px}#names-dialog{width:min(760px,calc(100% - 32px))}#name-search{width:100%;margin-bottom:12px}.names-list{max-height:48vh;overflow-y:auto}.name-entry{display:grid;grid-template-columns:1.1fr .7fr;gap:5px 15px;padding:12px 1px;border-bottom:1px solid #e9eeeb;font-size:.875rem}.name-entry strong{font-weight:550}.name-entry code{font-family:Consolas,monospace;font-size:.8125rem;color:var(--green);text-align:right}.name-entry span{grid-column:1/-1;font-size:.75rem;line-height:1.7;color:var(--muted)}.names-empty{font-size:.875rem;color:var(--muted);padding:20px 0}
+@media(max-width:720px){.recognition-toolbar{padding:11px 16px;flex-direction:column;gap:4px}.recognition-toolbar>div:first-child{align-items:flex-start}.recognition-toolbar>div:last-child{gap:18px}.product-card{margin-top:17px}.product-card .table-toolbar{gap:12px}.product-card .table-toolbar .button{align-self:flex-start}.product-note{padding-left:16px;padding-right:16px}.names-intro{font-size:.8125rem}}
+@media print{.recognition-toolbar,.input-type{display:none!important}.product-card{break-inside:auto;margin-top:12px}.product-data-row{break-inside:avoid}.product-card table,body.show-advanced .product-card table{min-width:0;width:100%}#product-table th:last-child,#product-table td:last-child{display:none}.product-data-row td{padding:8px 5px}.product-data-row .numeric-cell{padding-top:8px}.isolated-input{border:0}.isolated-input input{width:65%;font-size:11px}.isolated-input select{background:none;border:0;width:25px;font-size:10px;height:auto;padding:0}.recognized-formula{font-size:10px;color:#555;line-height:1.4}.product-note,.yield-note{font-size:10px}.product-card .table-toolbar .button{display:none}}
+#reaction-equation:read-only{background:#f4f8f5}
+.help-content h3{margin:16px 0 5px;font-size:1rem;color:var(--ink)}
+.help-content ol{padding-left:1.4em;margin-bottom:12px}
+.scheme-additives{color:var(--ink)}
+.scheme-additives:empty{display:none}
+#feedback-message{width:100%;min-height:110px;padding:10px;resize:vertical}
+.feedback-status{font-size:.875rem;color:var(--muted);margin-top:12px}
+.feedback-status:empty{display:none}
+@media(max-width:460px){.header-inner{gap:16px}nav{gap:12px}}
+@media(max-width:360px){
+  .header-inner{padding:0 12px;gap:12px}
+  .brand{font-size:1.1rem;gap:5px}
+  .brand-icon{width:23px;height:23px}
+  nav{gap:9px}
+  nav a,.nav-link{font-size:.8125rem}
+}
+
+#example-field{margin-bottom:14px}
+.name-entry-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.name-entry-actions .button{padding:4px 8px;font-size:.75rem}
+.names-status{margin-top:9px;font-size:.875rem;color:var(--green)}
+.names-status:empty{display:none}
+
+.physical-info{font-size:.75rem;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.physical-info:empty{display:none}
+.physical-info a{text-decoration:underline}
+.name-entry .physical-info{grid-column:1/-1}
+#replace-dialog:has(#example-field:not([hidden])){max-width:620px}
+#example-select{width:100%;height:auto;padding:6px;background:white}
+#example-select option{padding:4px 5px}
+.scheme-solvent{font-size:.875rem;color:var(--green-dark);line-height:1.6;overflow-wrap:anywhere}
+.scheme-solvent:empty,#example-condition-preview:empty,#scheme-source-line:has(a[hidden]){display:none}
+#scheme-source{text-decoration:underline}
+@media(max-width:720px){.scheme-solvent{font-size:.75rem}}
+
+</style>
+  
+  
+  
+  
+  
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="#" aria-label="ChemDose 首页"><img class="brand-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTIiIGZpbGw9IiMxNTRENDMiLz4KICA8cGF0aCBkPSJNMTQgMjljMyAwIDUtMiA5LTIgNSAwIDcgMiAxMSAybDMgNmEyIDIgMCAwIDEtMiAzSDEzYTIgMiAwIDAgMS0yLTN6IiBmaWxsPSIjOENFMEI1Ii8+CiAgPHBhdGggZD0iTTE4IDEwaDEybS0xMCAwdjEwbC05IDE1YTIgMiAwIDAgMCAyIDNoMjJhMiAyIDAgMCAwIDItM2wtOS0xNVYxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjdGRkY5IiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTI0IDI0aDRtLTQgNmg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNGN0ZGRjkiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" width="32" height="32" alt=""><span>Chem<span class="brand-light">Dose</span></span></a>
+    <nav aria-label="主要导航"><a class="nav-active" href="#calculator">投料计算</a><button class="nav-link" data-action="help">使用说明</button><button class="nav-link" data-action="feedback">使用反馈</button></nav>
+    <div class="local-label"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>浏览器本地计算</div>
+  </div></header>
+  <main id="calculator">
+    <section class="intro"><div><p class="eyebrow">ORGANIC SYNTHESIS / REACTION PLANNER</p><h1>反应投料计算器<span class="version">基础版 1.6</span></h1><p class="intro-copy">从反应投料到分离收率，一张表算清楚。</p></div><div class="intro-actions"><button class="button" data-action="example"><span aria-hidden="true">▧</span> 载入示例</button><button class="button" data-action="new"><span aria-hidden="true">＋</span> 新建反应</button></div></section>
+
+    <section class="card reaction-card" aria-labelledby="reaction-heading">
+      <div class="card-heading"><div class="heading-label"><span class="section-icon" aria-hidden="true">⌁</span><h2 id="reaction-heading">反应描述</h2><span id="example-label" class="pill neutral">示例</span></div><button class="text-button" id="edit-reaction" aria-expanded="false" aria-controls="reaction-editor">编辑描述</button></div>
+      <div class="reaction-name" id="reaction-name-display"></div>
+      <div class="scheme" id="scheme"><div class="scheme-side" id="scheme-left"></div><div class="scheme-center"><div id="scheme-catalysts" class="scheme-catalysts"></div><svg class="reaction-arrow" viewBox="0 0 240 16" aria-label="生成"><path d="M1 8h235m-8-6 8 6-8 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div class="scheme-conditions scheme-additives" id="scheme-additives" aria-label="添加剂"></div><div class="scheme-solvent" id="scheme-solvent"></div><div class="scheme-conditions" id="scheme-conditions"></div></div><div class="scheme-side" id="scheme-right"></div></div>
+      <p class="scheme-note" id="scheme-note"></p>
+      <p class="scheme-note" id="scheme-source-line"><a id="scheme-source" target="_blank" rel="noopener noreferrer" hidden>原模板文献</a></p>
+      <div id="reaction-editor" class="reaction-editor" hidden><div class="field"><label for="reaction-name">反应名称</label><input id="reaction-name" data-state="name" maxlength="180" placeholder="例如：Suzuki–Miyaura 偶联"></div><div class="field">
+          <label for="reaction-equation">文字反应式</label>
+          <input id="reaction-equation" placeholder="反应物 A + 反应物 B → 产物" aria-describedby="equation-hint" readonly>
+          <span class="field-hint" id="equation-hint">随投料表和产物表中的名称实时更新。</span>
+        </div><div class="field"><label for="reaction-conditions">反应条件</label><input id="reaction-conditions" data-state="conditions" maxlength="300" placeholder="例如：80 °C，12 h"></div><div class="field"><label for="reaction-solvent">溶剂</label><input id="reaction-solvent" data-state="solvent" maxlength="300" placeholder="例如：THF 或 EtOH / H₂O"></div><div class="field"><label for="reaction-note">补充说明 <span class="optional">可选</span></label><input id="reaction-note" data-state="note" maxlength="500" placeholder="实验编号、反应目的或备注"></div>
+      </div>
+    </section>
+
+    <section class="card scale-card" aria-label="反应规模"><div class="scale-main"><span class="scale-symbol" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M10 3h8M12 3v8L5 22a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3l-7-11V3M9 17h10"/></svg></span><div><h2>反应规模</h2><p id="reference-label">以基准反应物为 1.00 eq</p></div><div class="scale-input"><input id="scale" type="number" min="0" step="any" inputmode="decimal" aria-label="反应规模" data-state="scale"><select id="scale-unit" data-state="scaleUnit" aria-label="反应规模单位"><option value="mmol">mmol</option><option value="umol">μmol</option><option value="mol">mol</option><option value="mg">mg</option><option value="g">g</option></select></div></div><div class="scale-summary"><span>基准物质的量</span><strong id="base-amount">—</strong></div></section>
+    <div id="scale-error" class="scale-error" role="alert" hidden></div>
+
+    <section class="card table-card" aria-labelledby="table-heading">
+      <div class="table-toolbar"><div><h2 id="table-heading">投料表</h2><p>输入分子式、SMILES、常用名称或 CAS 号；未匹配时可直接填写摩尔质量。</p></div><label class="toggle-label"><input type="checkbox" id="advanced"><span class="switch" aria-hidden="true"></span>纯度与液体参数</label></div>
+      <div class="recognition-toolbar"><div><span id="resolver-status" role="status">分子式、内置名称、已收录的 CAS 号与结构可离线识别</span></div><div><button class="text-button" data-action="names">内置化合物</button><button class="text-button" data-action="load-smiles" id="load-smiles">加载完整 SMILES 识别</button></div></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="各组分投料表，窄屏可横向滚动"><table id="reagent-table"><colgroup><col class="col-ref"><col class="col-name"><col class="col-formula"><col class="col-mw"><col class="col-ratio"><col class="advanced-col col-purity"><col class="advanced-col col-density"><col class="advanced-col col-concentration"><col class="col-amount"><col class="col-mass"><col class="col-volume"><col class="col-remove"></colgroup><thead><tr><th scope="col" class="center">基准</th><th scope="col">组分名称</th><th scope="col">化合物输入</th><th scope="col">摩尔质量<span>g/mol</span></th><th scope="col">投料比例<span>eq / mol%</span></th><th scope="col" class="advanced-col">纯度<span>%</span></th><th scope="col" class="advanced-col">密度<span>g/mL</span></th><th scope="col" class="advanced-col">储备液浓度<span>mol/L</span></th><th scope="col" class="numeric">物质的量<span>mmol</span></th><th scope="col" class="numeric mass-heading">投料质量<span>mg</span></th><th scope="col" class="numeric">量取体积<span>μL</span></th><th scope="col"><span class="sr-only">删除</span></th></tr></thead><tbody id="reagent-body"></tbody></table></div>
+      <div class="table-foot"><span class="info-mark" aria-hidden="true">i</span><p id="table-tip">所有比例均相对于基准反应物。已识别且有参考密度的纯液体会自动算出体积。</p></div>
+      <div class="advanced-note" id="advanced-note" hidden>匹配到纯液体时可按参考密度估算体积。样品密度可手动覆盖，储备液按有效浓度换算体积。</div>
+    </section>
+
+    <section class="card product-card" aria-labelledby="product-heading">
+      <div class="table-toolbar"><div><div class="product-title"><span class="product-mark" aria-hidden="true">◇</span><h2 id="product-heading">产物一览</h2><span class="pill neutral" id="product-count">1 个产物</span></div><p>填写产物信息和实际分离质量，自动计算理论产量与分离收率。</p></div><button class="button" data-action="add-product">＋ 添加产物</button></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="产物与收率表，窄屏可横向滚动"><table id="product-table"><colgroup><col style="width:13%"><col style="width:21%"><col style="width:10%"><col style="width:8%"><col style="width:10%"><col style="width:10%"><col style="width:13%"><col style="width:11%"><col style="width:4%"></colgroup><thead><tr><th scope="col">产物名称</th><th scope="col">化合物输入</th><th scope="col">摩尔质量<span>g/mol</span></th><th scope="col">计量比<span>mol / mol 基准</span></th><th scope="col" class="numeric">理论物质的量<span>mmol</span></th><th scope="col" class="numeric">理论产量<span>mg</span></th><th scope="col">实际分离质量<span>mg / g</span></th><th scope="col" class="numeric mass-heading">分离收率<span>%</span></th><th scope="col"><span class="sr-only">删除</span></th></tr></thead><tbody id="product-body"></tbody></table></div>
+      <div class="table-foot"><span class="info-mark" aria-hidden="true">i</span><p>计量比默认 1：1 mol 基准反应物理论生成 1 mol 此产物。收率 = 实际分离质量 ÷ 理论产量 × 100%；空白质量表示尚未测定，输入 0 则收率为 0%。</p></div>
+      <div class="product-note">收率按选定的基准反应物计算，不自动判断限量试剂。多个产物分别计算；盐和溶剂化物需填写实际分离形式。</div>
+    </section>
+
+    <section class="result-bar" aria-label="计算状态和导出"><div class="result-status"><span class="status-icon" id="status-icon" aria-hidden="true">✓</span><div><strong id="result-status">投料表已就绪</strong><span id="result-detail">修改任意参数，即时重新计算</span></div></div><div class="export-actions"><button class="button" data-action="print"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>打印</button><button class="button" data-action="csv"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>导出 CSV</button><button class="button primary" data-action="copy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="2"/><path d="M13 6V2H3v12h4"/></svg>复制投料表</button></div></section>
+    <div class="bottom-notes"><p><strong>分类按实验角色划分。</strong>反应物用于设定基准；催化剂与配体放在同一区域、分行填写；碱、酸、氧化剂等可归入添加剂。</p><p>支持分子式、SMILES、内置常用名称和已收录的 CAS 号。完整 SMILES 解析需联网加载。投料使用平均摩尔质量，非 HRMS 单同位素质量。</p></div>
+    <footer><span class="footer-brand">ChemDose<span>© 2026 JVLiebig</span></span><span id="save-status">当前配方自动保存在此浏览器</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toast-message"></span><button id="undo" hidden>撤销</button></div>
+  <dialog id="help-dialog"><div class="dialog-heading"><h2>如何计算投料</h2><button class="icon-button" data-close="help-dialog" aria-label="关闭说明">×</button></div><div class="help-content"><p>先选择一个反应物作为基准，再填写反应规模和其他组分的比例。比例均相对于基准反应物。</p><dl><dt>反应物</dt><dd>底物与参与转化的主要偶联组分，默认使用 eq。可选择其中一个作为基准。</dd><dt>催化剂及配体</dt><dd>催化剂、配体分行填写，默认使用 mol%。5 mol% = 0.05 eq。</dd><dt>添加剂</dt><dd>碱、酸、氧化剂、还原剂、银盐等辅助组分，默认使用 eq；也可切换到 mol%。分类不改变计算公式。</dd></dl><div class="formula-box">nᵢ (mmol) = 基准规模 (mmol) × eqᵢ<br>mᵢ (mg) = nᵢ (mmol) × Mᵢ (g/mol) ÷ 纯度小数<br>纯液体 Vᵢ (μL) = mᵢ (mg) ÷ ρᵢ (g/mL)<br>储备液 Vᵢ (μL) = nᵢ (mmol) ÷ cᵢ (mol/L) × 1000</div><p>切换 eq / mol% 会保留相同投料比例。更换基准时会重新换算规模与各行比例，保持已有投料量。</p><p>二聚体／多金属前催化剂按完整化合物计量：如需以金属中心定义 mol%，请先换算成对应化合物的 mol%。</p><p>化合物输入栏接受分子式、SMILES、内置名称或 CAS 号。遇到 CO、CN 等歧义时，选择“分子式”或“SMILES”。识别失败时可保留原输入，直接填写摩尔质量。</p>
+    <h3>反应示例和量取体积</h3>
+    <p>用「载入示例」选择反应模板，载入后直接修改参数。在「内置化合物」搜索并点击对应分组，可把条目加入投料表。</p>
+    <p>匹配到有参考密度的纯液体时，投料表同时给出质量和体积。密度附带温度和来源；若只输入分子式，物态仍待确认。配制好的储备液请填写有效浓度，实际样品密度可手动输入。</p>
+    <h3>用 ChemDraw 复制 SMILES</h3>
+    <ol>
+      <li>在 ChemDraw 中画好或打开结构，用选择工具选中这一行对应的完整化合物。逐个复制反应物和产物。</li>
+      <li>选 <strong>Edit（编辑） → Copy As（复制为） → SMILES</strong>。ChemDraw 会把结构字符串复制到剪贴板。</li>
+      <li>在 ChemDose 对应行选择 <strong>SMILES</strong>，粘贴到化合物输入栏，再核对显示的分子式和摩尔质量。例如乙醇的 <code>CCO</code> 应显示 <code>C2H6O</code>。</li>
+    </ol>
+    <p>请逐行粘贴化合物 SMILES。选中整条反应复制时，ChemDraw 会生成反应字符串（SMIRKS）。同位素标记请填写摩尔质量。完整 SMILES 解析需要联网加载 OpenChemLib，结构在浏览器本地解析。</p>
+    <h3>输入 CAS 号</h3>
+    <p>在投料或产物行选择 <strong>CAS 号</strong>，填写带短横线的号码，例如乙醇 <code>64-17-5</code>。也可直接粘贴到“自动识别”模式。程序校验号码并查询内置化合物表；未收录的号码可保留在原栏，再手动填写摩尔质量。已收录的号码可以在“内置化合物”中搜索。</p>
+    <p>产物理论量 = 基准物质的量 × 产物计量比；理论质量 = 理论物质的量 × 产物摩尔质量；分离收率 = 实际分离质量 ÷ 理论质量 × 100%。更换基准时也会换算产物计量比，以保持理论产量和收率。超出 100% 会提示检查，但不会截断数值。反应式仅用于展示，不推断化学反应、配平或判定限量试剂。示例配方只演示投料换算。</p><p class="source-note">原子量来源：<a href="https://ciaaw.org/abridged-atomic-weights.htm" target="_blank" rel="noopener noreferrer">CIAAW Abridged Standard Atomic Weights 2024</a>。<a href="https://cas-product-help.zendesk.com/hc/en-us/articles/9894081037965-Import-a-Structure-File-from-ChemDraw" target="_blank" rel="noopener noreferrer">ChemDraw 菜单操作参考</a>。计算保留内部精度，界面结果按显示位数取舍。当前配方保存在此浏览器中。</p><details><summary>OpenChemLib JS 9.25.2 第三方许可证</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem">Copyright (c) 2015-2017, cheminfo
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+    * Neither the name of {{ project }} nor the names of its contributors
+      may be used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+&quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details></div><div class="dialog-footer"><button class="button primary" data-close="help-dialog">开始计算</button></div></dialog>
+  <dialog id="feedback-dialog" aria-labelledby="feedback-heading">
+    <div class="dialog-heading"><h2 id="feedback-heading">使用反馈</h2><button class="icon-button" data-close="feedback-dialog" aria-label="关闭反馈">×</button></div>
+    <form id="feedback-form" action="https://formspree.io/f/mqpbkzky" method="post">
+      <div class="field">
+        <label for="feedback-message">反馈内容</label>
+        <textarea id="feedback-message" name="message" rows="5" maxlength="2000" aria-describedby="feedback-privacy" required></textarea>
+      </div>
+      <p id="feedback-privacy" class="field-hint">你填写的反馈将由 Formspree 处理并保存，用于发送邮件通知。投料表和反应数据保留在此浏览器。</p>
+      <p id="feedback-status" class="feedback-status" role="status"></p>
+      <div class="dialog-footer"><button class="button primary" id="feedback-submit" type="submit">提交反馈</button></div>
+    </form>
+  </dialog>
+  <dialog id="replace-dialog"><div class="dialog-heading"><h2 id="replace-title">新建反应</h2><button class="icon-button" data-close="replace-dialog" aria-label="取消">×</button></div><div id="example-field" class="field" hidden>
+    <label for="example-search">搜索人名反应</label>
+    <input id="example-search" type="search" placeholder="输入反应名">
+    <p class="field-hint" id="example-count" role="status"></p>
+    <label for="example-select">反应条目</label>
+    <select id="example-select" size="8" aria-describedby="example-preview"></select>
+    <p id="example-preview" class="field-hint"></p>
+    <p id="example-condition-preview" class="field-hint"></p>
+  </div><p id="replace-message">这会替换当前配方。需要保留时，请先复制投料表或导出 CSV。</p><div class="dialog-footer"><button class="button" data-close="replace-dialog">取消</button><button class="button primary" id="confirm-replace">新建反应</button></div></dialog>
+  <dialog id="names-dialog"><div class="dialog-heading"><h2>内置常用化合物</h2><button class="icon-button" data-close="names-dialog" aria-label="关闭名称列表">×</button></div><p class="names-intro">搜索化合物后，点击相应分组即可加入投料表。</p><input id="name-search" type="search" placeholder="搜索名称、缩写、分子式或 CAS 号" aria-label="搜索内置化合物"><div id="names-list" class="names-list"></div><p id="names-status" class="names-status" role="status"></p><div class="dialog-footer"><button class="button primary" data-close="names-dialog">返回计算</button></div></dialog>
+  <noscript><p class="scale-error">请启用 JavaScript 以使用投料计算器。</p></noscript>
+<script>
+(function(root){
+  'use strict';
+  // Independent local reference list. Hydration states are explicit; no remote name lookup.
+  const liquids = {
+    '水':[0.9982,20,'https://www.nist.gov/system/files/documents/2017/05/09/250_78.pdf#page=33'],
+    '甲醇':[0.7915,20,'https://www.sigmaaldrich.com/deepweb/assets/sigmaaldrich/product/documents/393/699/m1770pis.pdf'],
+    '乙醇':[0.789,20,'https://www.sigmaaldrich.com/US/en/sds/sigald/459844'],
+    '异丙醇':[0.785,25,'https://www.sigmaaldrich.com/US/en/product/sigald/24137'],
+    '乙醚':[0.706,25,'https://www.sigmaaldrich.com/US/en/product/saj/091812'],
+    '四氢呋喃':[0.889,25,'https://www.sigmaaldrich.com/US/en/product/mm/589568'],
+    '二氯甲烷':[1.325,25,'https://www.sigmaaldrich.com/US/en/product/supelco/saar1862510'],
+    '乙腈':[0.786,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/644536'],
+    'N,N-二甲基甲酰胺':[0.944,25,'https://www.merckmillipore.com/INTL/en/product/NN-Dimethylformamide%2CMDA_CHEM-110983'],
+    '二甲基亚砜':[1.1,25,'https://pubchem.ncbi.nlm.nih.gov/compound/679#section=Density'],
+    '丙酮':[0.791,25,'https://www.sigmaaldrich.com/US/en/product/usp/1006801'],
+    '乙酸乙酯':[0.902,25,'https://www.sigmaaldrich.com/US/en/product/sigma/l092003'],
+    '甲苯':[0.865,25,'https://www.sigmaaldrich.com/US/en/product/mm/608327'],
+    '苯':[0.874,25,'https://www.sigmaaldrich.com/US/en/product/mm/618726'],
+    '碘苯':[1.823,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/i7632'],
+    '4-溴苯甲醚':[1.494,25,'https://www.sigmaaldrich.com/DE/en/product/aldrich/b56501'],
+    '三乙胺':[0.726,25,'https://www.sigmaaldrich.com/US/en/product/sial/t0886'],
+    '乙酸':[1.0491,20,'https://www.celanese.com/-/media/cewebjssapp/project/documents/acetic-acid-product-dossier.pdf#page=6'],
+    '丙烯酸甲酯':[0.956,25,'https://www.sigmaaldrich.com/US/en/product/sial/76778'],
+    '苯乙炔':[0.93,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/117706'],
+    '呋喃':[0.936,25,'https://www.sigmaaldrich.com/US/en/product/sial/43861'],
+    '乙酸酐':[1.08,20,'https://www.sigmaaldrich.com/US/en/product/mm/822278'],
+    '吡啶':[0.978,25,'https://www.sigmaaldrich.com/VG/en/product/sial/02486'],
+    '1,4-二氧六环':[1.034,25,'https://www.sigmaaldrich.com/US/en/product/sigald/360481'],
+    '1,2-二氯乙烷':[1.256,25,'https://www.sigmaaldrich.com/US/en/product/saj/072090'],
+    '1,2-二甲氧基乙烷':[0.867,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/644471'],
+    '丙腈':[0.772,25,'https://www.sigmaaldrich.com/UG/en/product/aldrich/185590'],
+    '吗啉':[1.0,20,'https://www.sigmaaldrich.com/US/en/product/mm/806127'],
+    '哌啶':[0.862,20,'https://www.sigmaaldrich.com/GI/en/product/sial/76046'],
+    '吡咯烷':[0.852,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/w352316'],
+    '吡咯':[0.967,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/131709'],
+    '三氯氧磷':[1.645,25,'https://www.sigmaaldrich.com/US/en/product/saj/242710'],
+    '氯化亚砜':[1.631,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/371491'],
+    '三氟乙酸':[1.489,20,'https://www.sigmaaldrich.com/US/en/product/sial/t62200'],
+    '三甲基氯硅烷':[0.856,25,'https://www.sigmaaldrich.com/TC/en/product/sial/92360'],
+    '乙酰乙酸乙酯':[1.029,20,'https://www.sigmaaldrich.com/DJ/en/product/sial/00410'],
+    '苯甲醛':[1.044,20,'https://www.sigmaaldrich.com/US/en/product/sigma/12010'],
+    '环己酮':[0.947,25,'https://www.sigmaaldrich.com/US/en/product/sial/c102180'],
+    '氯苯':[1.106,25,'https://www.sigmaaldrich.com/US/en/product/saj/053050'],
+    '溴苯':[1.491,25,'https://www.sigmaaldrich.com/GU/en/product/aldrich/16350'],
+    '苯甲腈':[1.0,20,'https://www.sigmaaldrich.com/US/en/product/mm/801800'],
+    '亚硝酸叔丁酯':[0.867,25,'https://www.sigmaaldrich.com/US/en/product/sial/20370'],
+    '邻二甲苯':[0.879,20,'https://www.sigmaaldrich.com/US/en/product/mm/808697'],
+    '间二甲苯':[0.868,25,'https://www.sigmaaldrich.com/TM/en/product/sial/95670'],
+    '对二甲苯':[0.86,20,'https://www.sigmaaldrich.com/US/en/product/mm/xx0045'],
+    '氯仿':[1.48,25,'https://www.sigmaaldrich.com/US/en/product/sigald/366919'],
+    '正己烷':[0.659,25,'https://www.sigmaaldrich.com/US/en/product/saj/130800'],
+    '正庚烷':[0.684,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/644455'],
+    '环己烷':[0.779,25,'https://www.sigmaaldrich.com/US/en/product/saj/057050'],
+    '正丁醇':[0.81,25,'https://www.sigmaaldrich.com/GD/en/product/sial/rtc000092'],
+    '2-甲基四氢呋喃':[0.86,25,'https://www.sigmaaldrich.com/US/en/product/sial/85488'],
+    'N,N-二甲基乙酰胺':[0.937,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/185884'],
+    'N-甲基吡咯烷酮':[1.03,20,'https://www.sigmaaldrich.com/US/en/product/mm/806072'],
+    '硝基甲烷':[1.127,25,'https://www.sigmaaldrich.com/US/en/product/sial/02484'],
+    '碘甲烷':[2.28,25,'https://www.sigmaaldrich.com/ML/en/product/sial/67692'],
+    '环己烯':[0.811,25,'https://www.sigmaaldrich.com/US/en/product/sial/44028'],
+    '苯甲醇':[1.045,25,'https://www.sigmaaldrich.com/US/en/product/vetec/v001947'],
+    '溴乙烷':[1.46,20,'https://www.sigmaaldrich.com/US/en/product/mm/800871'],
+    '苯乙酮':[1.03,25,'https://www.sigmaaldrich.com/AI/en/product/sial/42163'],
+    '亚磷酸三乙酯':[0.969,25,'https://www.sigmaaldrich.com/US/en/product/supelco/50982'],
+    '甲基乙烯基酮':[0.85,20,'https://www.sigmaaldrich.com/US/en/product/mm/805901'],
+    '苯胺':[1.022,25,'https://www.sigmaaldrich.com/US/en/product/usp/1036110'],
+    '苯甲酰氯':[1.21,20,'https://www.sigmaaldrich.com/US/en/product/mm/801804'],
+    '苯甲醚':[0.995,25,'https://www.sigmaaldrich.com/US/en/product/sial/96109'],
+    '乙苯':[0.867,25,'https://www.sigmaaldrich.com/VC/en/product/sial/phr1229'],
+    '苯乙烯':[0.906,25,'https://www.sigmaaldrich.com/DO/en/product/sial/45993'],
+    '正戊烷':[0.626,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/644439'],
+    '正辛烷':[0.703,25,'https://www.sigmaaldrich.com/US/en/product/sial/74820'],
+    '正癸烷':[0.73,25,'https://www.sigmaaldrich.com/US/en/product/sial/30540'],
+    '均三甲苯':[0.864,25,'https://www.sigmaaldrich.com/CG/en/product/sial/63908'],
+    '四氢吡喃':[0.881,25,'https://www.sigmaaldrich.com/SR/en/product/sial/293105'],
+    '二乙二醇二甲醚':[0.939,25,'https://www.sigmaaldrich.com/US/en/product/sigald/32210'],
+    '乙二醇':[1.113,25,'https://www.sigmaaldrich.com/AO/en/product/sial/phr1046'],
+    '甲酸':[1.22,20,'https://www.sigmaaldrich.com/US/en/product/mm/100264'],
+    '甲酰胺':[1.134,25,'https://www.sigmaaldrich.com/DM/en/product/mm/104008'],
+    '喹啉':[1.093,25,'https://www.sigmaaldrich.com/US/en/product/sial/94517'],
+    '2,6-二甲基吡啶':[0.92,25,'https://www.sigmaaldrich.com/GU/en/product/sial/l3900'],
+    'N-甲基吗啉':[0.918,20,'https://www.sigmaaldrich.com/US/en/product/sial/67870'],
+    '六甲基磷酰三胺':[1.03,25,'https://www.sigmaaldrich.com/PG/en/product/aldrich/52730'],
+    'DBN':[1.005,25,'https://www.sigmaaldrich.com/HR/en/product/sial/33471'],
+    '四甲基乙二胺':[0.78,20,'https://www.sigmaaldrich.com/NF/en/product/mm/110732'],
+    'N,N-二异丙基乙胺':[0.742,25,'https://www.sigmaaldrich.com/DM/en/product/sial/900690'],
+    '二异丙胺':[0.722,25,'https://www.sigmaaldrich.com/US/en/product/sial/38292'],
+    '氟苯':[1.024,25,'https://www.sigmaaldrich.com/FM/en/product/aldrich/f6001'],
+    '四氯化碳':[1.594,25,'https://www.sigmaaldrich.com/LC/en/product/sial/02671'],
+    '三氟乙醇':[1.373,25,'https://www.sigmaaldrich.com/US/en/product/sial/91683'],
+    '二硫化碳':[1.266,25,'https://www.sigmaaldrich.com/US/en/product/saj/051560'],
+    '二甲硫醚':[0.846,25,'https://www.sigmaaldrich.com/MP/en/product/sial/76048'],
+    '噻吩':[1.051,25,'https://www.sigmaaldrich.com/US/en/product/sial/06914'],
+    '丙二酸二乙酯':[1.055,25,'https://www.sigmaaldrich.com/US/en/product/sial/63330'],
+    '溴化苄':[1.438,25,'https://www.sigmaaldrich.com/VG/en/product/aldrich/b17905'],
+    '丙烯酸乙酯':[0.921,20,'https://www.sigmaaldrich.com/US/en/product/sial/76130'],
+    '丁-2-酮':[0.805,25,'https://www.sigmaaldrich.com/CX/en/product/sial/02469'],
+    '戊-3-酮':[0.813,25,'https://www.sigmaaldrich.com/FO/en/product/sigald/127604'],
+    '环己-2-烯-1-酮':[0.993,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/92509'],
+    '丁腈':[0.794,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/538264'],
+    '乙酸甲酯':[0.934,25,'https://www.sigmaaldrich.com/LC/en/product/sial/45997'],
+    '氯甲酸甲酯':[1.223,25,'https://www.sigmaaldrich.com/MS/en/product/aldrich/m35304'],
+    '苯基异氰酸酯':[1.096,25,'https://www.sigmaaldrich.com/CO/en/product/sial/78750'],
+    '亚磷酸三甲酯':[1.052,25,'https://www.sigmaaldrich.com/US/en/product/aldrich/431249'],
+    'DBU':[1.019,20,'https://m.gdwjsj.com/products/show35285818.html'],
+    '苄胺':[0.981,25,'https://www.chemicalbook.com/ChemicalProductProperty_IN_CB4852584.htm'],
+    '二乙胺':[0.707,25,'https://www.sigmaaldrich.com/US/en/product/sial/d0806'],
+    '环戊烯':[0.771,25,'https://www.chemicalbook.com/ChemicalProductProperty_EN_CB7231452.htm'],
+    '丙烯醛':[0.839,25,'https://www.chemicalbook.com/ChemicalProductProperty_IN_CB1767603.htm'],
+    '(E)-巴豆醛':[0.853,20,'https://www.chemicalbook.com/ChemicalProductProperty_EN_CB3733701.htm'],
+    '丙酸':[0.993,25,'https://www.sigmaaldrich.com/US/en/product/sial/94425'],
+    '丙二酸二甲酯':[1.156,25,'https://www.fishersci.com/us/en/browse/cas/108-59-8'],
+    '2,4,6-三甲基吡啶':[0.917,25,'https://www.chemwhat.com/246-collidine-cas-108-75-8/'],
+    '二碘甲烷':[3.325,25,'https://www.chemicalbook.com/CASEN_75-11-6.htm'],
+    '环戊二烯':[0.8021,20,'https://www.cdc.gov/niosh/docs/2003-154/pdfs/2523.pdf#page=1'],
+    '甲基叔丁基醚':[0.74,25,'https://www.sigmaaldrich.com/US/en/product/usp/1083303'],
+    'N,N′-二甲基丙撑脲':[1.06,25,'https://www.fishersci.com/us/en/browse/cas/7226-23-5'],
+    '氯化苄':[1.1,25,'https://www.sigmaaldrich.com/US/en/product/usp/1062019'],
+    '丙烯腈':[0.806,20,'https://www.epa.gov/sites/default/files/2020-11/documents/acrylonitrile.pdf#page=12'],
+    '三氟甲磺酸酐':[1.677,25,'https://www.lobachemie.com/LaboratoryChemicals-0349S/trifluoromethanesulphonic-anhydride-CASNO-358-23-6.aspx'],
+    '三氟甲磺酸':[1.696,25,'https://www.sigmaaldrich.com/BD/en/product/aldrich/347817'],
+    '环戊酮':[0.951,20,'https://www.merckmillipore.com/INTL/en/product/Cyclopentanone%2CMDA_CHEM-802670'],
+    '六氟异丙醇':[1.596,25,'https://www.chemos.de/import/data/msds/GB_en/920-66-1-A0003669-GB-en.pdf#page=12'],
+  };
+  const solids = {
+    '苯硼酸':'https://www.sigmaaldrich.com/GM/en/product/sial/78181',
+    '三苯基膦':'https://www.sigmaaldrich.com/US/en/product/mm/808270',
+    '4-甲氧基联苯':'https://www.sigmaaldrich.com/US/en/product/aldrich/374776',
+    '碳酸钾':'https://pubchem.ncbi.nlm.nih.gov/compound/584-08-7',
+    '氯化钠':'https://pubchem.ncbi.nlm.nih.gov/compound/5234',
+    '马来酸酐':'https://pubchem.ncbi.nlm.nih.gov/compound/7923',
+    '氯化钴（II，无水）':'https://www.inchem.org/documents/iarc/iarcmono/v131iarc.pdf#page=60',
+    '氯化钴（II，六水合物）':'https://www.inchem.org/documents/iarc/iarcmono/v131iarc.pdf#page=60',
+  };
+  function physicalReference(name){
+    if(liquids[name]){
+      const [density,temperature,url]=liquids[name];
+      return Object.freeze({phase:'liquid',density,temperature,url});
+    }
+    if(solids[name])return Object.freeze({phase:'solid',url:solids[name]});
+    return null;
+  }
+  const entries = [
+    ['水','H2O',['water'],'O','7732-18-5'],
+    ['甲醇','CH4O',['methanol','MeOH'],'CO','67-56-1'],
+    ['乙醇','C2H6O',['ethanol','EtOH'],'CCO','64-17-5'],
+    ['异丙醇','C3H8O',['isopropanol','2-propanol','iPrOH','IPA'],'CC(O)C','67-63-0'],
+    ['叔丁醇','C4H10O',['tert-butanol','tBuOH'],'CC(C)(C)O'],
+    ['正丁醇','C4H10O',['1-butanol','nBuOH'],'CCCCO','71-36-3'],
+    ['三氟乙醇','C2H3F3O',['2,2,2-trifluoroethanol','TFE'],'OCC(F)(F)F','75-89-8'],
+    ['六氟异丙醇','C3H2F6O',['hexafluoroisopropanol','HFIP'],'OC(C(F)(F)F)C(F)(F)F','920-66-1'],
+    ['乙醚','C4H10O',['diethyl ether','Et2O'],'CCOCC','60-29-7'],
+    ['四氢呋喃','C4H8O',['tetrahydrofuran','THF'],'C1CCOC1','109-99-9'],
+    ['2-甲基四氢呋喃','C5H10O',['2-methyltetrahydrofuran','2-MeTHF'],'CC1CCCO1','96-47-9'],
+    ['1,4-二氧六环','C4H8O2',['1,4-dioxane','dioxane','二氧六环'],'O1CCOCC1','123-91-1'],
+    ['二氯甲烷','CH2Cl2',['dichloromethane','DCM'],'ClCCl','75-09-2'],
+    ['1,2-二氯乙烷','C2H4Cl2',['1,2-dichloroethane','DCE'],'ClCCCl','107-06-2'],
+    ['氯仿','CHCl3',['chloroform'],'ClC(Cl)Cl','67-66-3'],
+    ['四氯化碳','CCl4',['carbon tetrachloride'],'ClC(Cl)(Cl)Cl','56-23-5'],
+    ['乙腈','C2H3N',['acetonitrile','MeCN','ACN'],'CC#N','75-05-8'],
+    ['N,N-二甲基甲酰胺','C3H7NO',['dimethylformamide','DMF'],'CN(C)C=O','68-12-2'],
+    ['N,N-二甲基乙酰胺','C4H9NO',['dimethylacetamide','DMAc'],'CC(=O)N(C)C','127-19-5'],
+    ['二甲基亚砜','C2H6OS',['dimethyl sulfoxide','DMSO'],'CS(C)=O','67-68-5'],
+    ['N-甲基吡咯烷酮','C5H9NO',['N-methyl-2-pyrrolidone','NMP'],'CN1CCCC1=O','872-50-4'],
+    ['丙酮','C3H6O',['acetone'],'CC(C)=O','67-64-1'],
+    ['乙酸乙酯','C4H8O2',['ethyl acetate','EtOAc'],'CCOC(C)=O','141-78-6'],
+    ['正己烷','C6H14',['hexane','n-hexane'],'CCCCCC','110-54-3'],
+    ['正庚烷','C7H16',['heptane','n-heptane'],'CCCCCCC','142-82-5'],
+    ['环己烷','C6H12',['cyclohexane'],'C1CCCCC1','110-82-7'],
+    ['甲苯','C7H8',['toluene','PhMe'],'Cc1ccccc1','108-88-3'],
+    ['苯','C6H6',['benzene'],'c1ccccc1','71-43-2'],
+    ['氯苯','C6H5Cl',['chlorobenzene'],'Clc1ccccc1','108-90-7'],
+    ['氟苯','C6H5F',['fluorobenzene'],'Fc1ccccc1','462-06-6'],
+    ['溴苯','C6H5Br',['bromobenzene'],'Brc1ccccc1','108-86-1'],
+    ['碘苯','C6H5I',['iodobenzene'],'Ic1ccccc1','591-50-4'],
+    ['苯甲醚','C7H8O',['anisole'],'COc1ccccc1','100-66-3'],
+    ['4-溴苯甲醚','C7H7BrO',['4-bromoanisole','对溴苯甲醚'],'COc1ccc(Br)cc1','104-92-7'],
+    ['苯硼酸','C6H7BO2',['phenylboronic acid'],'OB(O)c1ccccc1','98-80-6'],
+    ['联苯','C12H10',['biphenyl'],'c1ccccc1-c1ccccc1'],
+    ['4-甲氧基联苯','C13H12O',['4-methoxybiphenyl','对甲氧基联苯'],'COc1ccc(-c2ccccc2)cc1','613-37-6'],
+    ['吡啶','C5H5N',['pyridine'],'n1ccccc1','110-86-1'],
+    ['三乙胺','C6H15N',['triethylamine','Et3N','TEA'],'CCN(CC)CC','121-44-8'],
+    ['N,N-二异丙基乙胺','C8H19N',['DIPEA','DIEA','Hünig’s base'],'CCN(C(C)C)C(C)C','7087-68-5'],
+    ['DBU','C9H16N2',['1,8-diazabicyclo[5.4.0]undec-7-ene'],null,'6674-22-2'],
+    ['DBN','C7H12N2',['1,5-diazabicyclo[4.3.0]non-5-ene'],null,'3001-72-7'],
+    ['DABCO','C6H12N2',['三乙烯二胺','1,4-diazabicyclo[2.2.2]octane']],
+    ['4-二甲氨基吡啶','C7H10N2',['DMAP','4-dimethylaminopyridine'],'CN(C)c1ccncc1'],
+    ['三苯基膦','C18H15P',['triphenylphosphine','PPh3'],'P(c1ccccc1)(c1ccccc1)c1ccccc1','603-35-0'],
+    ["2,2′-联吡啶",'C10H8N2',['2,2-bipyridine','bpy','bipy','联吡啶']],
+    ['1,10-菲咯啉','C12H8N2',['1,10-phenanthroline','phen','菲咯啉']],
+    ['四甲基乙二胺','C6H16N2',['TMEDA','tetramethylethylenediamine'],'CN(C)CCN(C)C','110-18-9'],
+    ['乙二胺','C2H8N2',['ethylenediamine'],'NCCN'],
+    ['乙酸','C2H4O2',['acetic acid','AcOH','醋酸'],'CC(=O)O','64-19-7'],
+    ['三氟乙酸','C2HF3O2',['trifluoroacetic acid','TFA'],'O=C(O)C(F)(F)F','76-05-1'],
+    ['苯甲酸','C7H6O2',['benzoic acid'],'O=C(O)c1ccccc1'],
+    ['碳酸钾','K2CO3',['potassium carbonate'],null,'584-08-7'],
+    ['碳酸铯','Cs2CO3',['cesium carbonate','caesium carbonate']],
+    ['碳酸钠','Na2CO3',['sodium carbonate']],
+    ['碳酸氢钠','NaHCO3',['sodium bicarbonate']],
+    ['碳酸氢钾','KHCO3',['potassium bicarbonate']],
+    ['磷酸三钾（无水）','K3PO4',['potassium phosphate tribasic','磷酸三钾']],
+    ['氢氧化钠','NaOH',['sodium hydroxide']],
+    ['氢氧化钾','KOH',['potassium hydroxide']],
+    ['叔丁醇钠','C4H9NaO',['sodium tert-butoxide','NaOtBu','tBuONa']],
+    ['叔丁醇钾','C4H9KO',['potassium tert-butoxide','KOtBu','tBuOK']],
+    ['醋酸银','C2H3AgO2',['silver acetate','AgOAc','乙酸银']],
+    ['碳酸银','Ag2CO3',['silver carbonate']],
+    ['氟化银','AgF',['silver fluoride']],
+    ['四氟硼酸银','AgBF4',['silver tetrafluoroborate']],
+    ['醋酸铜（II，无水）','C4H6CuO4',['copper(II) acetate','Cu(OAc)2','醋酸铜','乙酸铜']],
+    ['醋酸钯（II）','C4H6O4Pd',['palladium(II) acetate','Pd(OAc)2','醋酸钯','乙酸钯']],
+    ['醋酸钴（II，无水）','C4H6CoO4',['cobalt(II) acetate','Co(OAc)2','醋酸钴','乙酸钴']],
+    ['醋酸钴（II，四水合物）','C4H6CoO4·4H2O',['cobalt(II) acetate tetrahydrate','Co(OAc)2·4H2O','四水合乙酸钴']],
+    ['氯化钴（II，无水）','CoCl2',['cobalt(II) chloride','无水氯化钴'],null,'7646-79-9'],
+    ['氯化钴（II，六水合物）','CoCl2·6H2O',['cobalt(II) chloride hexahydrate','六水合氯化钴'],null,'7791-13-1'],
+    ['硼氢化钠','NaBH4',['sodium borohydride']],
+    ['氢化铝锂','LiAlH4',['lithium aluminium hydride','lithium aluminum hydride','LAH']],
+    ['氯化钠','NaCl',['sodium chloride'],null,'7647-14-5'],
+    ['氯化铵','NH4Cl',['ammonium chloride']],
+    ['硫酸镁（无水）','MgSO4',['anhydrous magnesium sulfate','无水硫酸镁']],
+    ['硫酸钠（无水）','Na2SO4',['anhydrous sodium sulfate','无水硫酸钠']],
+    ['丙烯酸甲酯','C4H6O2',['methyl acrylate'],'C=CC(=O)OC','96-33-3'],
+    ['苯乙炔','C8H6',['phenylacetylene','ethynylbenzene'],'C#Cc1ccccc1','536-74-3'],
+    ['呋喃','C4H4O',['furan'],'c1ccoc1','110-00-9'],
+    ['马来酸酐','C4H2O3',['maleic anhydride','顺丁烯二酸酐'],'O=C1OC(=O)C=C1','108-31-6'],
+    ["乙酸酐", "C4H6O3", ["acetic anhydride", "Ac2O", "醋酸酐"], "CC(=O)OC(C)=O", "108-24-7"],
+    ["1,2-二甲氧基乙烷", "C4H10O2", ["1,2-dimethoxyethane", "glyme", "monoglyme"], "COCCOC", "110-71-4"],
+    ["丙腈", "C3H5N", ["propionitrile", "ethyl cyanide", "EtCN"], "CCC#N", "107-12-0"],
+    ["吗啉", "C4H9NO", ["morpholine"], "O1CCNCC1", "110-91-8"],
+    ["哌啶", "C5H11N", ["piperidine"], "N1CCCCC1", "110-89-4"],
+    ["吡咯烷", "C4H9N", ["pyrrolidine"], "N1CCCC1", "123-75-1"],
+    ["吡咯", "C4H5N", ["pyrrole"], "c1cc[nH]c1", "109-97-7"],
+    ["三氯氧磷", "Cl3OP", ["phosphorus oxychloride", "phosphoryl chloride", "POCl3"], "O=P(Cl)(Cl)Cl", "10025-87-3"],
+    ["氯化亚砜", "Cl2OS", ["thionyl chloride", "SOCl2", "二氯亚砜"], "O=S(Cl)Cl", "7719-09-7"],
+    ["三甲基氯硅烷", "C3H9ClSi", ["trimethylsilyl chloride", "chlorotrimethylsilane", "TMSCl"], "C[Si](C)(C)Cl", "75-77-4"],
+    ["乙酰乙酸乙酯", "C6H10O3", ["ethyl acetoacetate", "ethyl 3-oxobutanoate"], "CCOC(=O)CC(C)=O", "141-97-9"],
+    ["苯甲醛", "C7H6O", ["benzaldehyde"], "O=Cc1ccccc1", "100-52-7"],
+    ["环己酮", "C6H10O", ["cyclohexanone"], "O=C1CCCCC1", "108-94-1"],
+    ["苯甲腈", "C7H5N", ["benzonitrile", "cyanobenzene"], "N#Cc1ccccc1", "100-47-0"],
+    ["亚硝酸叔丁酯", "C4H9NO2", ["tert-butyl nitrite", "tBuONO"], "CC(C)(C)ON=O", "540-80-7"],
+    ["邻二甲苯", "C8H10", ["o-xylene", "1,2-dimethylbenzene"], "Cc1ccccc1C", "95-47-6"],
+    ["间二甲苯", "C8H10", ["m-xylene", "1,3-dimethylbenzene"], "Cc1cccc(C)c1", "108-38-3"],
+    ["对二甲苯", "C8H10", ["p-xylene", "1,4-dimethylbenzene"], "Cc1ccc(C)cc1", "106-42-3"],
+    ["硝基甲烷", "CH3NO2", ["nitromethane"], "C[N+](=O)[O-]", "75-52-5"],
+    ["碘甲烷", "CH3I", ["iodomethane", "methyl iodide", "MeI"], "CI", "74-88-4"],
+    ["环己烯", "C6H10", ["cyclohexene"], "C1=CCCCC1", "110-83-8"],
+    ["苯甲醇", "C7H8O", ["benzyl alcohol", "benzene methanol"], "OCc1ccccc1", "100-51-6"],
+    ["溴乙烷", "C2H5Br", ["bromoethane", "ethyl bromide", "EtBr"], "CCBr", "74-96-4"],
+    ["苯乙酮", "C8H8O", ["acetophenone"], "CC(=O)c1ccccc1", "98-86-2"],
+    ["亚磷酸三乙酯", "C6H15O3P", ["triethyl phosphite", "P(OEt)3"], "CCOP(OCC)OCC", "122-52-1"],
+    ["甲基乙烯基酮", "C4H6O", ["methyl vinyl ketone", "MVK"], "CC(=O)C=C", "78-94-4"],
+    ["苯胺", "C6H7N", ["aniline"], "Nc1ccccc1", "62-53-3"],
+    ["苯甲酰氯", "C7H5ClO", ["benzoyl chloride"], "O=C(Cl)c1ccccc1", "98-88-4"],
+    ["乙苯", "C8H10", ["ethylbenzene"], "CCc1ccccc1", "100-41-4"],
+    ["苯乙烯", "C8H8", ["styrene", "vinylbenzene"], "C=Cc1ccccc1", "100-42-5"],
+    ["正戊烷", "C5H12", ["n-pentane", "pentane"], "CCCCC", "109-66-0"],
+    ["正辛烷", "C8H18", ["n-octane", "octane"], "CCCCCCCC", "111-65-9"],
+    ["正癸烷", "C10H22", ["n-decane", "decane"], "CCCCCCCCCC", "124-18-5"],
+    ["均三甲苯", "C9H12", ["mesitylene", "1,3,5-trimethylbenzene"], "Cc1cc(C)cc(C)c1", "108-67-8"],
+    ["四氢吡喃", "C5H10O", ["tetrahydropyran", "oxane"], "O1CCCCC1", "142-68-7"],
+    ["二乙二醇二甲醚", "C6H14O3", ["diglyme", "diethylene glycol dimethyl ether"], "COCCOCCOC", "111-96-6"],
+    ["乙二醇", "C2H6O2", ["ethylene glycol", "ethane-1,2-diol"], "OCCO", "107-21-1"],
+    ["甲酸", "CH2O2", ["formic acid"], "O=CO", "64-18-6"],
+    ["甲酰胺", "CH3NO", ["formamide"], "NC=O", "75-12-7"],
+    ["喹啉", "C9H7N", ["quinoline"], "c1ccc2ncccc2c1", "91-22-5"],
+    ["2,6-二甲基吡啶", "C7H9N", ["2,6-lutidine", "2,6-dimethylpyridine"], "Cc1cccc(C)n1", "108-48-5"],
+    ["N-甲基吗啉", "C5H11NO", ["N-methylmorpholine", "4-methylmorpholine", "NMM"], "CN1CCOCC1", "109-02-4"],
+    ["六甲基磷酰三胺", "C6H18N3OP", ["hexamethylphosphoramide", "HMPA", "hexamethylphosphoric triamide"], "O=P(N(C)C)(N(C)C)N(C)C", "680-31-9"],
+    ["二异丙胺", "C6H15N", ["diisopropylamine"], "CC(C)NC(C)C", "108-18-9"],
+    ["二硫化碳", "CS2", ["carbon disulfide"], "S=C=S", "75-15-0"],
+    ["二甲硫醚", "C2H6S", ["dimethyl sulfide", "Me2S", "DMS"], "CSC", "75-18-3"],
+    ["噻吩", "C4H4S", ["thiophene"], "c1ccsc1", "110-02-1"],
+    ["丙二酸二乙酯", "C7H12O4", ["diethyl malonate"], "CCOC(=O)CC(=O)OCC", "105-53-3"],
+    ["溴化苄", "C7H7Br", ["benzyl bromide"], "BrCc1ccccc1", "100-39-0"],
+    ["丙烯酸乙酯", "C5H8O2", ["ethyl acrylate"], "C=CC(=O)OCC", "140-88-5"],
+    ["丁-2-酮", "C4H8O", ["2-butanone", "methyl ethyl ketone", "MEK", "丁酮"], "CCC(C)=O", "78-93-3"],
+    ["戊-3-酮", "C5H10O", ["3-pentanone", "diethyl ketone"], "CCC(=O)CC", "96-22-0"],
+    ["环己-2-烯-1-酮", "C6H8O", ["2-cyclohexen-1-one", "cyclohex-2-en-1-one", "2-cyclohexenone"], "O=C1C=CCCC1", "930-68-7"],
+    ["丁腈", "C4H7N", ["butyronitrile", "butanenitrile"], "CCCC#N", "109-74-0"],
+    ["乙酸甲酯", "C3H6O2", ["methyl acetate"], "CC(=O)OC", "79-20-9"],
+    ["氯甲酸甲酯", "C2H3ClO2", ["methyl chloroformate"], "COC(=O)Cl", "79-22-1"],
+    ["苯基异氰酸酯", "C7H5NO", ["phenyl isocyanate"], "O=C=Nc1ccccc1", "103-71-9"],
+    ["亚磷酸三甲酯", "C3H9O3P", ["trimethyl phosphite"], "COP(OC)OC", "121-45-9"],
+    ["苄胺", "C7H9N", ["benzylamine"], "NCc1ccccc1", "100-46-9"],
+    ["二乙胺", "C4H11N", ["diethylamine"], "CCNCC", "109-89-7"],
+    ["环戊烯", "C5H8", ["cyclopentene"], "C1=CCCC1", "142-29-0"],
+    ["丙烯醛", "C3H4O", ["acrolein", "prop-2-enal"], "C=CC=O", "107-02-8"],
+    ["(E)-巴豆醛", "C4H6O", ["trans-crotonaldehyde", "(E)-crotonaldehyde"], "C/C=C/C=O", "123-73-9"],
+    ["丙酸", "C3H6O2", ["propionic acid"], "CCC(=O)O", "79-09-4"],
+    ["丙二酸二甲酯", "C5H8O4", ["dimethyl malonate"], "COC(=O)CC(=O)OC", "108-59-8"],
+    ["2,4,6-三甲基吡啶", "C8H11N", ["2,4,6-collidine", "2,4,6-trimethylpyridine", "collidine"], "Cc1cc(C)nc(C)c1", "108-75-8"],
+    ["二碘甲烷", "CH2I2", ["diiodomethane", "methylene iodide"], "ICI", "75-11-6"],
+    ["环戊二烯", "C5H6", ["cyclopentadiene"], "C1C=CC=C1", "542-92-7"],
+    ["甲基叔丁基醚", "C5H12O", ["methyl tert-butyl ether", "tert-butyl methyl ether", "MTBE"], "COC(C)(C)C", "1634-04-4"],
+    ["N,N′-二甲基丙撑脲", "C6H12N2O", ["DMPU", "N,N-dimethylpropyleneurea", "1,3-dimethyl-2-oxohexahydropyrimidine"], "CN1CCCN(C)C1=O", "7226-23-5"],
+    ["氯化苄", "C7H7Cl", ["benzyl chloride"], "ClCc1ccccc1", "100-44-7"],
+    ["丙烯腈", "C3H3N", ["acrylonitrile"], "C=CC#N", "107-13-1"],
+    ["三氟甲磺酸酐", "C2F6O5S2", ["triflic anhydride", "trifluoromethanesulfonic anhydride", "Tf2O"], "FC(F)(F)S(=O)(=O)OS(=O)(=O)C(F)(F)F", "358-23-6"],
+    ["三氟甲磺酸", "CHF3O3S", ["triflic acid", "trifluoromethanesulfonic acid", "TfOH"], "OS(=O)(=O)C(F)(F)F", "1493-13-6"],
+    ["环戊酮", "C5H8O", ["cyclopentanone"], "O=C1CCCC1", "120-92-3"],
+  ].map(([name,formula,aliases,smiles,cas])=>Object.freeze({
+    name,formula,aliases:Object.freeze(aliases),smiles,cas,physical:physicalReference(name),
+  }));
+  root.ChemDoseCompounds=Object.freeze(entries);
+  if(typeof module!=='undefined'&&module.exports)module.exports=entries;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script>
+<script>
+(function (root) {
+  'use strict';
+  // CIAAW Abridged Standard Atomic Weights 2024, central values.
+  // Elements without a standard atomic weight are deliberately not inferred.
+  const weights = Object.freeze({H:1.008,He:4.0026,Li:6.94,Be:9.0122,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Ne:20.180,Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,Ar:39.95,K:39.098,Ca:40.078,Sc:44.956,Ti:47.867,V:50.942,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Ga:69.723,Ge:72.630,As:74.922,Se:78.971,Br:79.904,Kr:83.798,Rb:85.468,Sr:87.62,Y:88.906,Zr:91.222,Nb:92.906,Mo:95.95,Ru:101.07,Rh:102.91,Pd:106.42,Ag:107.87,Cd:112.41,In:114.82,Sn:118.71,Sb:121.76,Te:127.60,I:126.90,Xe:131.29,Cs:132.91,Ba:137.33,La:138.91,Ce:140.12,Pr:140.91,Nd:144.24,Sm:150.36,Eu:151.96,Gd:157.25,Tb:158.93,Dy:162.50,Ho:164.93,Er:167.26,Tm:168.93,Yb:173.05,Lu:174.97,Hf:178.49,Ta:180.95,W:183.84,Re:186.21,Os:190.23,Ir:192.22,Pt:195.08,Au:196.97,Hg:200.59,Tl:204.38,Pb:207.2,Bi:208.98,Th:232.04,Pa:231.04,U:238.03});
+  const fail = message => { throw new Error(message); };
+  function molecularWeight(input) {
+    const formula = String(input).trim().replace(/[₀-₉]/g, c => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c))).replace(/\s+/g,'').replace(/[∙•]/g,'·');
+    if (!formula) fail('请填写分子式');
+    if (formula.length > 500) fail('分子式过长，请直接输入摩尔质量');
+    if (/[+\-−⁺⁻]/.test(formula)) fail('请写全盐的组成，不使用离子电荷或反应式');
+    if (/OAc|\bAc\b/.test(formula)) fail('乙酸根请写作 C2H3O2，不使用 OAc 缩写');
+    const parts = formula.split(/[·.]/);
+    let total = 0;
+    for (const part of parts) {
+      if (!part) fail('水合物分隔符前后均需有分子式');
+      let i = 0;
+      function count() {
+        const start = i;
+        while (/\d/.test(part[i] || '') && i < part.length) i++;
+        if (i === start) return 1;
+        const n = Number(part.slice(start,i));
+        if (!Number.isSafeInteger(n) || n < 1 || n > 100000) fail('原子数须为 1–100000 的整数');
+        return n;
+      }
+      const coefficient = count();
+      function group(close, depth) {
+        if (depth > 20) fail('括号层数过多');
+        let mass = 0, terms = 0;
+        while (i < part.length) {
+          const c = part[i];
+          if (c === ')' || c === ']') {
+            if (!close || c !== close) fail('括号不匹配');
+            if (!terms) fail('括号内不能为空');
+            i++;
+            return mass;
+          }
+          if (c === '(' || c === '[') {
+            i++;
+            mass += group(c === '(' ? ')' : ']',depth+1) * count();
+          } else {
+            if (!/[A-Z]/.test(c)) fail('请使用正确大小写的元素符号，如 Co、Cl；不支持基团缩写');
+            let symbol = part[i++];
+            if (i < part.length && /[a-z]/.test(part[i])) symbol += part[i++];
+            if (!Object.prototype.hasOwnProperty.call(weights,symbol)) fail('不支持元素或缩写 '+symbol+'，请展开分子式或直接输入摩尔质量');
+            mass += weights[symbol] * count();
+          }
+          terms++;
+        }
+        if (close) fail('括号未闭合');
+        if (!terms) fail('缺少元素符号');
+        return mass;
+      }
+      total += coefficient * group(null,0);
+    }
+    if (!Number.isFinite(total) || total <= 0) fail('无法计算该分子式');
+    return { formula, mw:total };
+  }
+  function number(value, label, {zero=false,max=Infinity}={}) {
+    if (value === '' || value == null || !Number.isFinite(Number(value))) fail('请填写'+label);
+    const n = Number(value);
+    if ((zero ? n < 0 : n <= 0) || n > max) fail(label+(zero?'不能小于 0':'须大于 0')+(max < Infinity ? '，且不超过 '+max : ''));
+    return n;
+  }
+  const compounds=root.ChemDoseCompounds || (typeof require==='function'?require('./compounds.js'):[]);
+  const names=new Map(), structures=new Map(), casNumbers=new Map(), cache=new Map();
+  const nameKey=s=>String(s).trim().toLowerCase().replace(/[′’‘]/g,"'").replace(/\s+/g,' ');
+  for(const c of compounds){
+    for(const name of [c.name,...c.aliases])names.set(nameKey(name),c);
+    if(c.smiles)structures.set(c.smiles,c);
+    if(c.cas)casNumbers.set(c.cas,c);
+  }
+  function normalizeCas(text){
+    return text.normalize('NFKC').replace(/[‐‑‒–—−]/g,'-').replace(/^CAS\s*:?\s*/i,'').replace(/\s*-\s*/g,'-');
+  }
+  function knownCompound(compound,source){
+    return {...molecularWeight(compound.formula),source,name:compound.name,physical:compound.physical};
+  }
+  function resolveCas(text){
+    const cas=normalizeCas(text);
+    if(!/^[1-9]\d{1,6}-\d{2}-\d$/.test(cas))fail('请按 64-17-5 的格式填写 CAS 号');
+    const digits=cas.replace(/-/g,'').split('').reverse();
+    const check=digits.slice(1).reduce((sum,digit,index)=>sum+Number(digit)*(index+1),0)%10;
+    if(check!==Number(digits[0]))fail('CAS 号校验位不符，请核对号码');
+    const compound=casNumbers.get(cas);
+    if(!compound)fail('内置化合物表未收录此 CAS 号，请改用分子式、SMILES 或常用名称');
+    return knownCompound(compound,'CAS 号 · 内置化合物表');
+  }
+  let smilesResolver=null;
+  function setSmilesResolver(resolver){smilesResolver=resolver;cache.clear();}
+  function fromSmiles(text){
+    if(/\[\d+[A-Za-z]/.test(text))fail('同位素标记请直接填写标签摩尔质量');
+    if(/[*>|]/.test(text))fail('请填写单个、组成明确的分子 SMILES，不使用通配符或反应 SMILES');
+    // OpenChemLib accepts a title after whitespace and some incomplete structures.
+    if(/\s/.test(text))fail('SMILES 中请勿包含空格或名称');
+    if(/\([-=#$:/\\]?\)|\.\.|^\.|\.$|%(?!\d{2}|\(\d+\))/.test(text))fail('SMILES 含空分支、空组分或不完整的环编号');
+    const brackets=[];
+    for(const char of text){
+      if(char==='('||char==='[')brackets.push(char);
+      if((char===')'&&brackets.pop()!=='(')||(char===']'&&brackets.pop()!=='['))fail('SMILES 括号不匹配');
+    }
+    if(brackets.length)fail('SMILES 括号未闭合');
+    const known=structures.get(text);
+    if(known)return knownCompound(known,'SMILES · 本地结构表');
+    if(!smilesResolver)fail('此 SMILES 需加载完整识别组件，或直接输入摩尔质量');
+    const result=smilesResolver(text);
+    if(!result || typeof result.formula!=='string' || !Number.isFinite(result.mw) || result.mw<=0)fail('SMILES 未能生成有效分子式，请直接填写摩尔质量');
+    let mw=result.mw;try{mw=molecularWeight(result.formula).mw;}catch(_){}
+    return {formula:result.formula,mw,source:'SMILES',name:''};
+  }
+  function resolveCompound(input,type='auto'){
+    const text=String(input||'').trim();if(!text)fail('请输入分子式、SMILES、常用名称或 CAS 号');
+    if(text.length>500)fail('输入过长，请直接填写摩尔质量');
+    const key=type+'\0'+text;if(cache.has(key))return cache.get(key);
+    let result;
+    if(type==='formula')result={...molecularWeight(text),source:'分子式',name:''};
+    else if(type==='smiles')result=fromSmiles(text);
+    else if(type==='cas')result=resolveCas(text);
+    else if(type==='name'){
+      const c=names.get(nameKey(text));if(!c)fail('内置名称表未匹配，请输入分子式、SMILES 或摩尔质量');
+      result=knownCompound(c,'常用名称');
+    }else{
+      const c=names.get(nameKey(text));
+      if(c)result=knownCompound(c,'常用名称');
+      else if(/^\d+-\d+-/.test(normalizeCas(text))||/^CAS(?:\s|[:：]|\d)/i.test(text))result=resolveCas(text);
+      else{
+        let f=null;try{f=molecularWeight(text);}catch(_){}
+        const simple=text.match(/^(?:Cl|Br|[BCNOPSFI])+$/);
+        const atoms=simple?text.match(/Cl|Br|[BCNOPSFI]/g):[];
+        if(f&&simple&&new Set(atoms).size===atoms.length)fail('该输入可能同时是分子式或 SMILES，请在下方选择输入类型');
+        const structural=/[=#@/\\]|[bcnops][0-9]|[BCNOPS][0-9][BCNOPS]{2}/.test(text)||(!/\d/.test(text)&&(/(?:Cl|Br|[BCNOPSFI]){2,}/.test(text)||/[BCNOPS]\(/.test(text)));
+        if(f&&!structural)result={...f,source:'分子式',name:''};else result=fromSmiles(text);
+      }
+    }
+    const frozen=Object.freeze(result);if(cache.size>1000)cache.clear();cache.set(key,frozen);return frozen;
+  }
+  function compoundProperties(row){
+    const text=String(row.formula||'').trim(),mode=row.inputType||'auto';
+    if(mode==='manual')return {mw:number(row.mw,'摩尔质量'),formula:'',source:'手动摩尔质量',name:'',recognized:false,warning:''};
+    if(text){try{return {...resolveCompound(text,mode),recognized:true,warning:''};}catch(e){
+      if(row.mw!==''&&row.mw!=null){return {mw:number(row.mw,'摩尔质量'),formula:'',source:'手动摩尔质量',name:'',recognized:false,warning:e.message};}
+      fail(e.message+'；也可直接填写右侧摩尔质量');
+    }}
+    return {mw:number(row.mw,'摩尔质量'),formula:'',source:'手动摩尔质量',name:'',recognized:false,warning:''};
+  }
+  function rowProperties(row) {
+    const compound=compoundProperties(row),mw=compound.mw;
+    const purity = number(row.purity,'纯度',{max:100}) / 100;
+    const eq = hasPendingAmount(row)?null:number(row.ratio,'比例',{zero:true}) / (row.unit === 'mol%' ? 100 : 1);
+    const manualDensity = row.density === '' || row.density == null ? null : number(row.density,'密度');
+    const concentration = row.concentration === '' || row.concentration == null ? null : number(row.concentration,'储备液浓度');
+    if (manualDensity !== null && concentration !== null) fail('密度和储备液浓度请选择一种填写');
+    const referenceDensity = manualDensity===null&&concentration===null&&purity===1
+      ? compound.physical?.density??null
+      : null;
+    return {...compound,mw,purity,eq,density:manualDensity??referenceDensity,referenceDensity,concentration};
+  }
+  function hasPendingAmount(row) {
+    return row.referenceOnly===true&&row.group!=='reactant'&&row.ratio==='';
+  }
+  function referenceAmount(state) {
+    const reference = state.rows.find(r => r.id === state.referenceId && r.group === 'reactant');
+    if (!reference) fail('请添加反应物并选择一个基准');
+    const scale = number(state.scale,'反应规模');
+    let n;
+    if (state.scaleUnit === 'mmol') n = scale;
+    else if (state.scaleUnit === 'umol') n = scale / 1000;
+    else if (state.scaleUnit === 'mol') n = scale * 1000;
+    else if (state.scaleUnit === 'mg' || state.scaleUnit === 'g') {
+      const p = rowProperties(reference);
+      if (p.concentration !== null) fail('基准是储备液时，请使用 mmol 或 μmol 规模');
+      n = scale * (state.scaleUnit === 'g' ? 1000 : 1) * p.purity / p.mw;
+    } else fail('不支持的规模单位');
+    if (!Number.isFinite(n) || n <= 0) fail('反应规模超出可计算范围');
+    return n;
+  }
+  function calculate(state) {
+    let base = null, scaleError = '';
+    try { base = referenceAmount(state); } catch(e) { scaleError = e.message; }
+    const rows = state.rows.map(row => {
+      let p = null;
+      try { p = rowProperties(row); } catch(e) { return {id:row.id,error:e.message}; }
+      if(p.eq===null)return {id:row.id,...p,n:null,mass:null,volume:null,pending:true,error:''};
+      if (base === null) return {id:row.id,...p,error:scaleError};
+      const n = base * (row.id === state.referenceId ? 1 : p.eq);
+      const mass = n * p.mw / (p.concentration !== null ? 1 : p.purity);
+      const volume = p.concentration !== null ? n / p.concentration * 1000 : p.density !== null ? mass / p.density : null;
+      if (![n,mass,...(volume === null ? [] : [volume])].every(Number.isFinite)) return {id:row.id,...p,error:'投料量超出可计算范围'};
+      return {id:row.id,...p,n,mass,volume,error:''};
+    });
+    const products=(state.products||[]).map(product=>{
+      let properties,stoich;
+      try{properties=compoundProperties(product);stoich=number(product.stoich,'产物计量比');}catch(e){return {id:product.id,error:e.message};}
+      if(base===null)return {id:product.id,...properties,error:scaleError};
+      const n=base*stoich,theoreticalMass=n*properties.mw;
+      if(!Number.isFinite(theoreticalMass)||theoreticalMass<=0)return {id:product.id,...properties,error:'理论产量超出可计算范围'};
+      let isolatedMass=null,yieldPercent=null,yieldError='';
+      if(product.isolated!==''&&product.isolated!=null){try{if(!['mg','g'].includes(product.massUnit||'mg'))fail('分离质量单位不受支持');isolatedMass=number(product.isolated,'分离质量',{zero:true})*((product.massUnit||'mg')==='g'?1000:1);yieldPercent=isolatedMass/theoreticalMass*100;if(!Number.isFinite(yieldPercent))fail('收率超出可计算范围');}catch(e){yieldError=e.message;isolatedMass=null;yieldPercent=null;}}
+      // Reference changes round ratios to 12 significant digits.
+      const yieldOverLimit=yieldPercent>100+1e-9;
+      return {id:product.id,...properties,stoich,n,theoreticalMass,isolatedMass,yieldPercent,yieldOverLimit,yieldError,error:''};
+    });
+    return {base,scaleError,rows,products,valid:!scaleError && rows.length>0 && rows.every(r=>!r.error)};
+  }
+  function changeReference(state, newId) {
+    if (newId === state.referenceId) return;
+    const target = state.rows.find(r=>r.id===newId && r.group==='reactant');
+    if (!target) fail('只能选择反应物作为基准');
+    const base = referenceAmount(state);
+    const factor = rowProperties(target).eq;
+    if (factor <= 0) fail('零当量组分不能设为基准');
+    const changes = state.rows.filter(row=>!hasPendingAmount(row)).map(row => ({row,ratio:(row.id===state.referenceId ? 1 : number(row.ratio,'比例',{zero:true})/(row.unit==='mol%'?100:1))/factor*(row.unit==='mol%'?100:1)}));
+    const products=(state.products||[]).map(p=>({product:p,stoich:p.stoich!==''&&Number.isFinite(Number(p.stoich))&&Number(p.stoich)>0?Number((Number(p.stoich)/factor).toPrecision(12)):p.stoich}));
+    for (const {row,ratio} of changes) row.ratio = Number(ratio.toPrecision(12));
+    for(const {product,stoich} of products)product.stoich=stoich;
+    target.ratio = 1; target.unit = 'eq';
+    state.referenceId = newId; state.scale = Number((base*factor).toPrecision(12)); state.scaleUnit = 'mmol';
+  }
+  function safeCell(value) {
+    const s = String(value == null ? '' : value);
+    return /^[\s]*[=+\-@]/.test(s) ? "'"+s : s;
+  }
+  const api = {weights,compounds,molecularWeight,resolveCompound,setSmilesResolver,compoundProperties,rowProperties,referenceAmount,calculate,changeReference,safeCell};
+  root.ChemDoseCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+(function(root){
+  'use strict';
+  // Reference rows leave amounts blank for users to enter from their chosen conditions.
+  const catalyst=(name,formula=name)=>['catalyst',name,formula,''];
+  const ligand=(name,formula=name)=>['catalyst',name,formula,'','配体'];
+  const reagent=(name,formula=name)=>['additive',name,formula,''];
+  const reference=(solvent,support=[],detail='',catalystNote='本参考路线未单列催化剂')=>({
+    solvent,support,catalystNote,
+    note:'所列条件供同类转化参考。请按所用底物确认条件，未核实的用量留空。'+detail,
+  });
+  const cited=(solvent,conditions,source,catalystNote='',support=[])=>({
+    solvent,conditions,source,catalystNote,support,
+    note:'该底物组合有文献条件；溶剂体积与其他未填写参数请按原文和实验规模确定。',
+  });
+
+  const data={
+    'acetoacetic-ester-synthesis':reference('乙醇（烷基化）；水相（后续水解）',[reagent('乙醇钠','C2H5NaO')]),
+    'acyloin-condensation':reference('甲苯（同类环化）',[reagent('钠','Na')]),
+    'aldol-addition':cited('丙酮（兼作底物）','','https://orgsyn.org/demo.aspx?prep=cv1p0199','',[catalyst('氢氧化钡','Ba(OH)2')]),
+    'amadori-rearrangement':reference('水相',[catalyst('乙酸')]),
+    'arndt-eistert-homologation':reference('乙醚、有水阶段',[reagent('氧化银','Ag2O')],'请按原文区分各步骤与使用的试剂。'),
+    'baeyer-villiger-oxidation':reference('二氯甲烷',[],'间氯过氧苯甲酸是计量氧化剂。'),
+    'barbier-allylation':reference('水／乙醚（同类 Barbier 体系）',[reagent('锌','Zn')]),
+    'beckmann-rearrangement':reference('硫酸酸性介质',[reagent('硫酸','H2SO4')],'所列为经典酸介质变体。'),
+    'benzilic-acid-rearrangement':reference('乙醇／水',[reagent('氢氧化钾')]),
+    'benzoin-condensation':reference('乙醇／水',[catalyst('氯化硫胺素（维生素 B₁ 盐酸盐）','C12H18N4Cl2OS'),reagent('氢氧化钠')],'采用硫胺素催化变体。'),
+    'biginelli-reaction':reference('乙醇',[catalyst('盐酸','HCl')],'计量输入需对应所用盐酸的有效浓度。'),
+    'buchwald-hartwig-amination':reference('甲苯',[catalyst('三（二亚苄基丙酮）二钯','C51H42O3Pd2'),ligand('2,2′-双（二苯基膦基）-1,1′-联萘（BINAP）','C44H32P2'),reagent('叔丁醇钠')]),
+    'cannizzaro-reaction':reference('水相',[],'氢氧化钠为计量碱；两种产物的系数均为 0.5。'),
+    'chichibabin-amination':reference('二甲胺（原始报道介质）',[reagent('氨基钠','NaNH2')]),
+    'claisen-condensation':reference('乙酸乙酯（兼作底物）',[reagent('乙醇钠','C2H5NaO')]),
+    'claisen-rearrangement':reference('不指定（热重排变体）',[],'按所选实验填写热量与介质。','无外加催化剂'),
+    'clemmensen-reduction':reference('盐酸水相／甲苯（可作共溶剂）',[reagent('盐酸','HCl')],'经典路线用锌汞齐作还原剂；样品质量和汞含量应单独核对。'),
+    'cope-elimination':reference('不指定（已制备 N-氧化物的热消除）',[],'另行制备 N-氧化物时需分别填写氧化步骤。','无外加催化剂'),
+    'cope-rearrangement':reference('不指定（热重排变体）',[],'介质由所选底物的实验条件确定。','无外加催化剂'),
+    'corey-bakshi-shibata-reduction':reference('四氢呋喃',[catalyst('甲基 CBS 噁唑硼烷（按所需构型选择）','C18H20BNO')],'还原剂使用硼烷–四氢呋喃络合物时，请按实际有效浓度核对。'),
+    'corey-chaykovsky-epoxidation':reference('二甲基亚砜',[reagent('氢化钠','NaH')],'鎓盐需经碱形成叶立德。'),
+    'corey-fuchs-alkyne-synthesis':reference('第一阶段二氯甲烷；第二阶段四氢呋喃',[reagent('四溴化碳','CBr4'),reagent('三苯基膦'),reagent('正丁基锂（储备液）','C4H9Li')],'两阶段用量分别以对应步骤的底物为基准。'),
+    'corey-kim-oxidation':reference('甲苯',[reagent('N-氯代丁二酰亚胺','C4H4ClNO2'),reagent('二甲硫醚'),reagent('三乙胺')]),
+    'curtius-rearrangement':reference('甲苯（热重排参考）',[],'异氰酸酯是本模板的目标，后续捕获步骤另计。','无外加催化剂'),
+    'dakin-oxidation':reference('水相碱性介质',[reagent('过氧化氢（水溶液）','H2O2'),reagent('氢氧化钠')]),
+    'dakin-west-reaction':reference('乙酸酐（兼作底物）／吡啶',[reagent('吡啶')],'吡啶用作碱；本模板未指定额外的 DMAP。'),
+    'dess-martin-oxidation':reference('二氯甲烷',[],'Dess–Martin 氧化剂已列在反应物中，为计量试剂。'),
+    'dieckmann-condensation':reference('四氢呋喃',[reagent('氢化钠','NaH')]),
+    'diels-alder-cycloaddition':cited('无水乙醚','室温','https://fog.ccsf.edu/~pherrman/documents/DielsAldernoKarplus.pdf','无外加催化剂'),
+    'eschweiler-clarke-methylation':reference('甲酸／甲醛水相',[reagent('甲酸'),reagent('甲醛（水溶液）','CH2O')],'甲醛水溶液按其有效浓度填写。'),
+    'feist-benary-furan-synthesis':reference('按同类碱促缩合的具体配方填写',[reagent('三乙胺')],'若分步脱水，相应酸处理另填。'),
+    'finkelstein-reaction':reference('丙酮',[],'碘化钠是卤素交换试剂。','无外加催化剂'),
+    'fischer-esterification':reference('乙醇（兼作底物）',[],'硫酸用量应按所选配方核对。'),
+    'fischer-indole-synthesis':reference('乙酸（酸性介质参考）',[catalyst('对甲苯磺酸','C7H8O3S')]),
+    'friedel-crafts-acylation':reference('苯（兼作底物）',[reagent('无水三氯化铝','AlCl3')],'酰基化的 Lewis 酸常需计量或过量。'),
+    'friedel-crafts-alkylation':reference('苯（兼作底物）',[catalyst('无水三氯化铝','AlCl3')]),
+    'fries-rearrangement':reference('不指定（按邻位或对位变体填写）',[reagent('无水三氯化铝','AlCl3')],'溶剂及 Lewis 酸比例影响位置选择。'),
+    'gabriel-amine-synthesis':reference('DMF（烷基化阶段）',[],'脱保护另选方法与介质。'),
+    'gattermann-koch-formylation':reference('甲苯（兼作底物）',[reagent('无水三氯化铝','AlCl3'),catalyst('氯化亚铜（活化剂）','CuCl')],'经典甲酰化为 CO/HCl 体系；气体条件需按文献确认。'),
+    'glaser-coupling':reference('氨水（经典 Glaser 体系）',[catalyst('氯化亚铜','CuCl')],'氧化偶联需核对实际氧化条件。'),
+    'grignard-addition':reference('无水乙醚或四氢呋喃；后续水解',[],'苯基溴化镁是计量试剂，储备液需填实际浓度。'),
+    'hantzsch-dihydropyridine-synthesis':reference('乙醇',[],'乙酸铵为含氮来源。'),
+    'henry-reaction':reference('乙醇（碱促变体）',[catalyst('三乙胺')]),
+    'hofmann-rearrangement':reference('水相碱性介质',[reagent('溴','Br2'),reagent('氢氧化钠')]),
+    'horner-wadsworth-emmons-olefination':reference('四氢呋喃',[reagent('氢化钠','NaH')]),
+    'jones-oxidation':reference('丙酮／水相 Jones 试剂',[reagent('三氧化铬','CrO3'),reagent('硫酸','H2SO4')]),
+    'knoevenagel-condensation':reference('乙醇',[catalyst('哌啶')]),
+    'kolbe-schmitt-carboxylation':reference('无外加溶剂（羧化阶段）',[],'酸化后产物为水杨酸；CO₂ 条件按原文核对。','无外加催化剂'),
+    'kornblum-oxidation':reference('二甲基亚砜（兼作氧化剂）',[reagent('碳酸钠')]),
+    'krapcho-dealkoxycarbonylation':reference('含水二甲基亚砜',[],'单取代丙二酸酯可采用未加盐的变体。','无外加催化剂'),
+    'kumada-coupling':reference('无水乙醚或四氢呋喃',[catalyst('NiCl₂(dppp)','C27H26Cl2NiP2')]),
+    'ley-oxidation':reference('二氯甲烷／乙腈',[catalyst('四正丙基高钌酸铵（TPAP）','C12H28NO4Ru'),reagent('N-甲基吗啉 N-氧化物（NMO）','C5H11NO2')]),
+    'luche-reduction':reference('甲醇',[reagent('氯化铈(III)七水合物','CeCl3·7H2O'),reagent('硼氢化钠')]),
+    'malonic-ester-synthesis':reference('乙醇（烷基化）；后续水解与脱羧',[reagent('乙醇钠','C2H5NaO')]),
+    'mcmurry-coupling':reference('1,2-二甲氧基乙烷（同类低价钛偶联参考）',[reagent('四氯化钛','TiCl4'),reagent('锌','Zn')]),
+    'meerwein-ponndorf-verley-reduction':reference('异丙醇（兼作氢供体）',[catalyst('异丙醇铝','C9H21AlO3')]),
+    'michael-addition':reference('乙醇',[catalyst('乙醇钠','C2H5NaO')]),
+    'michaelis-arbuzov-reaction':reference('无外加溶剂（液体底物体系）',[],'选择直接 Arbuzov 变体。','无外加催化剂'),
+    'mitsunobu-esterification':reference('四氢呋喃',[reagent('三苯基膦'),reagent('偶氮二甲酸二异丙酯（DIAD）','C8H14N2O4')]),
+    'miyaura-borylation':reference('DMF',[catalyst('PdCl₂(dppf)（无溶剂合物标式）','C34H28Cl2FeP2Pd'),reagent('乙酸钾','C2H3KO2')]),
+    'mizoroki-heck-coupling':cited('N,N-二甲基甲酰胺（DMF）','文献批式条件：80 °C','https://spiral.imperial.ac.uk/server/api/core/bitstreams/4383d218-80e4-4f18-bb17-3eca8f10e1b0/content'),
+    'morita-baylis-hillman-reaction':reference('无外加溶剂或选定溶剂后填写',[],'DABCO 用量按实际体系填写。'),
+    'nazarov-cyclization':cited('乙醇','','https://www.organicreactions.org/pubchapter/the-nazarov-cyclization/','',[catalyst('氯化氢（乙醇溶液）','HCl')]),
+    'negishi-coupling':reference('四氢呋喃',[catalyst('四(三苯基膦)钯','C72H60P4Pd')]),
+    'oppenauer-oxidation':reference('苯／丙酮（丙酮兼作受氢体）',[catalyst('叔丁醇铝','C12H27AlO3')]),
+    'paal-knorr-furan-synthesis':reference('甲苯（酸催化环化参考）',[catalyst('对甲苯磺酸一水合物','C7H8O3S·H2O')]),
+    'paal-knorr-pyrrole-synthesis':reference('乙酸（反应介质）',[],'乙酸可同时提供酸性环境。','酸性介质'),
+    'perkin-condensation':reference('乙酸酐（兼作底物）',[reagent('乙酸钠','C2H3NaO2')]),
+    'peterson-olefination':reference('无水乙醚／四氢呋喃（加成）',[reagent('乙酸（酸促消除）','乙酸')],'酸促与碱促消除步骤应分别处理。'),
+    'pictet-spengler-cyclization':cited('水相缓冲体系（文献为生理 pH）','','https://onlinelibrary.wiley.com/doi/10.1002/jhet.5570310231','该文献体系未单列外加催化剂'),
+    'pinacol-rearrangement':reference('酸性水相',[catalyst('硫酸','H2SO4')]),
+    'pinnick-oxidation':reference('叔丁醇／水',[reagent('亚氯酸钠','NaClO2'),reagent('磷酸二氢钠','NaH2PO4'),reagent('2-甲基-2-丁烯','C5H10')]),
+    'prilezhaev-epoxidation':reference('二氯甲烷',[reagent('间氯过氧苯甲酸','C7H5ClO3')]),
+    'reformatsky-reaction':reference('乙醚／四氢呋喃',[reagent('锌','Zn')]),
+    'reimer-tiemann-formylation':reference('水相碱性介质',[reagent('氢氧化钠')],'氯仿在本反应中也提供甲酰基的碳来源。'),
+    'ring-closing-metathesis':reference('二氯甲烷',[catalyst('Grubbs 一代催化剂','C43H72Cl2P2Ru')]),
+    'ritter-reaction':reference('乙腈（兼作底物）',[reagent('硫酸','H2SO4')],'按所选强酸介质的用量填写。'),
+    'robinson-annulation':reference('醇类溶剂参考：乙醇',[catalyst('碱催化剂参考：氢氧化钾','KOH')]),
+    'sakurai-allylation':reference('二氯甲烷',[reagent('四氯化钛','TiCl4')],'以 Lewis 酸活化，计量关系按文献核对。'),
+    'sandmeyer-reaction':reference('水相盐酸',[reagent('亚硝酸钠','NaNO2'),reagent('盐酸','HCl'),reagent('氯化亚铜','CuCl')],'氯化亚铜的具体用量取决于所选变体。'),
+    'schotten-baumann-reaction':reference('水相碱性介质',[reagent('氢氧化钠')],'碱用于吸收反应生成的氯化氢。'),
+    'simmons-smith-cyclopropanation':reference('无水乙醚（经典 Zn–Cu 体系）',[],'另需锌–铜偶，不按单一分子式或统一比例计算。'),
+    'sonogashira-coupling':cited('无水四氢呋喃','室温，1.5 h','https://www.tcichemicals.com/GB/en/product/tci-topics/TCIPracticalExample_20210719'),
+    'staudinger-reduction':reference('四氢呋喃；后续水解',[],'三苯基膦为计量还原试剂。'),
+    'stephen-aldehyde-synthesis':reference('乙醚；后续水解',[reagent('氯化亚锡','SnCl2'),reagent('氯化氢','HCl')]),
+    'stille-coupling':reference('甲苯（同类 Stille 体系）',[catalyst('四(三苯基膦)钯','C72H60P4Pd')]),
+    'stork-enamine-alkylation':cited('甲苯（形成烯胺）／1,4-二氧六环（烷基化阶段）','','https://discovery.ucl.ac.uk/id/eprint/10067792/1/Leona%20Leipold%20Thesis%202019.pdf#page=182','吡咯烷用于形成烯胺'),
+    'strecker-amino-acid-synthesis':reference('水相（经典转化）',[],'加成和水解分步；氮源及氰源须按具体方案确认。'),
+    'suzuki-miyaura-coupling':cited('乙醇／水（50% EtOH）','25 °C，30 min','https://www.rsc.org/suppdata/ob/c0/c0ob00524j/c0ob00524j.pdf',''),
+    'swern-oxidation':reference('二氯甲烷',[reagent('二甲基亚砜'),reagent('草酰氯','C2Cl2O2'),reagent('三乙胺')],'DMSO 是计量试剂，不能代替该变体的反应溶剂。'),
+    'tishchenko-reaction':reference('乙醛（可兼作反应介质）',[catalyst('乙醇铝','C6H15AlO3')]),
+    'ullmann-ether-synthesis':reference('DMF（同类碱促铜催化条件）',[catalyst('碘化亚铜','CuI'),reagent('碳酸钾')]),
+    'vilsmeier-haack-formylation':reference('DMF（兼作甲酰化试剂）',[],'三氯氧磷是活化试剂；需核对添加量。'),
+    'von-pechmann-condensation':reference('浓硫酸（经典酸性介质）',[reagent('硫酸','H2SO4')]),
+    'wacker-oxidation':reference('水相酸性介质',[catalyst('氯化钯','PdCl2'),catalyst('氯化铜','CuCl2')],'配方需另核对氧化剂供应和溶剂比例。'),
+    'weinreb-ketone-synthesis':reference('无水四氢呋喃，后续酸性水解',[],'甲基溴化镁是计量试剂。'),
+    'williamson-ether-synthesis':reference('DMF',[],'甲基卤化物与苯酚钠的 SN2 变体。','无外加催化剂'),
+    'wittig-olefination':reference('四氢呋喃',[],'预先形成的叶立德作为计量试剂；现场生成时碱另算。','无外加催化剂'),
+    'wohl-ziegler-bromination':reference('按所选自由基溴化变体填写',[reagent('N-溴代丁二酰亚胺（NBS）','C4H4BrNO2'),reagent('偶氮二异丁腈（引发剂）','C8H12N4')]),
+    'wolff-kishner-reduction':reference('乙二醇（高沸点介质）',[reagent('肼（按规格）','N2H4'),reagent('氢氧化钾')]),
+    'wurtz-coupling':reference('无水乙醚',[reagent('钠','Na')],'钠是计量金属试剂。'),
+  };
+  root.ChemDoseExampleConditions=data;
+  if(typeof module!=='undefined'&&module.exports)module.exports=data;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script>
+<script>
+(function(root){
+  'use strict';
+  const templates = [
+    {id:'suzuki-miyaura-coupling',name:'Suzuki–Miyaura Coupling',alias:'Suzuki–Miyaura 偶联',
+      rows:[
+        ['reactant','4-溴苯甲醚','COc1ccc(Br)cc1'],
+        ['reactant','苯硼酸','苯硼酸',1.5],
+        ['catalyst','氯化钯(II)','PdCl2',0.5],
+        ['additive','碳酸钾','碳酸钾',2],
+      ],
+      product:['4-甲氧基联苯','4-甲氧基联苯'],
+    },
+    {id:'mizoroki-heck-coupling',name:'Mizoroki–Heck Coupling',alias:'Mizoroki–Heck 偶联',
+      rows:[
+        ['reactant','碘苯','碘苯'],
+        ['reactant','丙烯酸甲酯','丙烯酸甲酯',1.2],
+        ['catalyst','醋酸钯','Pd(OAc)2',0.98],
+        ['catalyst','1,3-双（二苯基膦）丙烷（dppp）','C27H26P2',1.96,'配体'],
+        ['additive','三乙胺','三乙胺',1.46],
+      ],
+      product:['(E)-肉桂酸甲酯','C10H10O2'],
+    },
+    {id:'sonogashira-coupling',name:'Sonogashira Coupling',alias:'Sonogashira 偶联',
+      rows:[
+        ['reactant','碘苯','碘苯'],
+        ['reactant','苯乙炔','苯乙炔',1.1],
+        ['catalyst','二氯双（三苯基膦）合钯','C36H30Cl2P2Pd',2],
+        ['catalyst','碘化亚铜','CuI',2.1],
+        ['additive','三乙胺','三乙胺',1.5],
+      ],
+      product:['二苯乙炔','C14H10'],
+    },
+    {id:'diels-alder-cycloaddition',name:'Diels–Alder Cycloaddition',alias:'Diels–Alder 环加成',
+      rows:[
+        ['reactant','马来酸酐','马来酸酐'],
+        ['reactant','呋喃','呋喃',1.04],
+      ],
+      product:['呋喃–马来酸酐环加成物','C8H6O4'],
+    },
+    {id:'fischer-esterification',name:'Fischer Esterification',alias:'Fischer 酯化',
+      rows:[
+        ['reactant','乙酸','乙酸'],
+        ['reactant','乙醇','乙醇',2],
+        ['catalyst','硫酸','H2SO4',''],
+      ],
+      product:['乙酸乙酯','乙酸乙酯'],
+    },
+  ];
+
+  function teachingExample(id,name,alias,inputs,outputs,support=[]){
+    const rows=inputs.map(([label,compound=label,ratio=1])=>['reactant',label,compound,ratio]);
+    templates.push({id,name,alias,rows:[...rows,...support],products:outputs});
+  }
+  // Original net-transformation examples for stoichiometry practice.
+  teachingExample('acetoacetic-ester-synthesis','Acetoacetic Ester Synthesis','乙酰乙酸乙酯合成', [['乙酰乙酸乙酯'],['溴化苄','C7H7Br']],
+    [['4-苯基丁-2-酮','C10H12O']]);
+  teachingExample('acyloin-condensation','Acyloin Condensation','Acyloin 偶联', [['己二酸二乙酯','C10H18O4']],
+    [['2-羟基环己酮','C6H10O2']]);
+  teachingExample('aldol-addition','Aldol Addition','羟醛加成', [['丙酮']], [['双丙酮醇','C6H12O2',0.5]]);
+  teachingExample('amadori-rearrangement','Amadori Rearrangement','Amadori 重排', [['D-葡萄糖','C6H12O6'],['甘氨酸','C2H5NO2']],
+    [['果糖基甘氨酸','C8H15NO7']]);
+  teachingExample('arndt-eistert-homologation','Arndt–Eistert Homologation','Arndt–Eistert 同系化', [['苯甲酰氯']], [['苯乙酸','C8H8O2']]);
+  teachingExample('baeyer-villiger-oxidation','Baeyer–Villiger Oxidation','Baeyer–Villiger 氧化', [['环己酮'],['间氯过氧苯甲酸','C7H5ClO3']],
+    [['ε-己内酯','C6H10O2']]);
+  teachingExample('barbier-allylation','Barbier Allylation','Barbier 烯丙基化', [['苯甲醛'],['烯丙基溴','C3H5Br']], [['1-苯基丁-3-烯-1-醇','C10H12O']]);
+  teachingExample('beckmann-rearrangement','Beckmann Rearrangement','Beckmann 重排', [['环己酮肟','C6H11NO']], [['ε-己内酰胺','C6H11NO']]);
+  teachingExample('benzilic-acid-rearrangement','Benzilic Acid Rearrangement','二苯乙醇酸重排', [['联苯甲酰','C14H10O2']], [['二苯乙醇酸','C14H12O3']]);
+  teachingExample('benzoin-condensation','Benzoin Condensation','安息香缩合', [['苯甲醛']], [['安息香','C14H12O2',0.5]]);
+  teachingExample('biginelli-reaction','Biginelli Reaction','Biginelli 反应', [['苯甲醛'],['乙酰乙酸乙酯'],['尿素','CH4N2O']],
+    [['Biginelli 二氢嘧啶酮','C14H16N2O3']]);
+  teachingExample('buchwald-hartwig-amination','Buchwald–Hartwig Amination','Buchwald–Hartwig 偶联', [['溴苯'],['吗啉']], [['N-苯基吗啉','C10H13NO']]);
+  teachingExample('cannizzaro-reaction','Cannizzaro Reaction','Cannizzaro 歧化', [['苯甲醛']],
+    [['苯甲醇','苯甲醇',0.5],['苯甲酸（酸化后）','苯甲酸',0.5]], [['additive','氢氧化钠','氢氧化钠','']]);
+  teachingExample('chichibabin-amination','Chichibabin Amination','Chichibabin 胺化', [['吡啶']], [['2-氨基吡啶','C5H6N2']]);
+  teachingExample('claisen-condensation','Claisen Condensation','Claisen 缩合', [['乙酸乙酯']], [['乙酰乙酸乙酯','乙酰乙酸乙酯',0.5]]);
+  teachingExample('claisen-rearrangement','Claisen Rearrangement','Claisen 重排', [['烯丙基苯基醚','C9H10O']], [['2-烯丙基苯酚','C9H10O']]);
+  teachingExample('clemmensen-reduction','Clemmensen Reduction','Clemmensen 还原', [['苯乙酮']], [['乙苯','乙苯']]);
+  teachingExample('cope-elimination','Cope Elimination','Cope 消除', [['N,N-二甲基己胺 N-氧化物','C8H19NO']], [['1-己烯','C6H12']]);
+  teachingExample('cope-rearrangement','Cope Rearrangement','Cope 重排', [['3,4-二甲基己-1,5-二烯','C8H14']], [['辛-2,6-二烯','C8H14']]);
+  teachingExample('corey-bakshi-shibata-reduction','Corey–Bakshi–Shibata Reduction','Corey–Bakshi–Shibata 还原', [['苯乙酮']], [['1-苯乙醇（构型由催化剂确定）','C8H10O']]);
+  teachingExample('corey-chaykovsky-epoxidation','Corey–Chaykovsky Epoxidation','Corey–Chaykovsky 环氧化', [['苯甲醛'],['三甲基碘化亚砜鎓','C3H9IOS']],
+    [['氧化苯乙烯','C8H8O']]);
+  teachingExample('corey-fuchs-alkyne-synthesis','Corey–Fuchs Alkyne Synthesis','Corey–Fuchs 炔烃合成', [['苯甲醛']], [['苯乙炔','苯乙炔']]);
+  teachingExample('corey-kim-oxidation','Corey–Kim Oxidation','Corey–Kim 氧化', [['苯甲醇']], [['苯甲醛','苯甲醛']]);
+  teachingExample('curtius-rearrangement','Curtius Rearrangement','Curtius 重排', [['苯甲酰叠氮','C7H5N3O']], [['苯基异氰酸酯','C7H5NO']]);
+  teachingExample('dakin-oxidation','Dakin Oxidation','Dakin 氧化', [['4-羟基苯甲醛','C7H6O2']], [['对苯二酚','C6H6O2']]);
+  teachingExample('dakin-west-reaction','Dakin–West Reaction','Dakin–West 反应', [['甘氨酸','C2H5NO2'],['乙酸酐']], [['1-乙酰氨基丙-2-酮','C5H9NO2']]);
+  teachingExample('dess-martin-oxidation','Dess–Martin Oxidation','Dess–Martin 氧化', [['苯甲醇'],['Dess–Martin 氧化剂','C13H13IO8']],
+    [['苯甲醛','苯甲醛']]);
+  teachingExample('dieckmann-condensation','Dieckmann Condensation','Dieckmann 缩合', [['己二酸二乙酯','C10H18O4']],
+    [['2-氧代环戊烷羧酸乙酯','C8H12O3']]);
+  teachingExample('eschweiler-clarke-methylation','Eschweiler–Clarke Methylation','Eschweiler–Clarke 甲基化', [['苄胺']], [['N,N-二甲基苄胺','C9H13N']]);
+  teachingExample('feist-benary-furan-synthesis','Feist–Bénary Furan Synthesis','Feist–Bénary 呋喃合成', [['乙酰乙酸乙酯'],['氯乙醛','C2H3ClO']], [['2-甲基呋喃-3-羧酸乙酯','C8H10O3']]);
+  teachingExample('finkelstein-reaction','Finkelstein Reaction','Finkelstein 反应', [['1-溴丁烷','C4H9Br'],['碘化钠','NaI']], [['1-碘丁烷','C4H9I']]);
+  teachingExample('fischer-indole-synthesis','Fischer Indole Synthesis','Fischer 吲哚合成', [['环己酮'],['苯肼','C6H8N2']], [['四氢咔唑','C12H13N']]);
+  teachingExample('friedel-crafts-acylation','Friedel–Crafts Acylation','Friedel–Crafts 酰基化', [['苯'],['乙酸酐']], [['苯乙酮','苯乙酮']]);
+  teachingExample('friedel-crafts-alkylation','Friedel–Crafts Alkylation','Friedel–Crafts 烷基化', [['苯'],['叔丁基氯','C4H9Cl']], [['叔丁基苯','C10H14']]);
+  teachingExample('fries-rearrangement','Fries Rearrangement','Fries 重排', [['乙酸苯酯','C8H8O2']], [['羟基苯乙酮（邻位或对位）','C8H8O2']]);
+  teachingExample('gabriel-amine-synthesis','Gabriel Amine Synthesis','Gabriel 伯胺合成', [['邻苯二甲酰亚胺钾','C8H4KNO2'],['1-溴丁烷','C4H9Br']],
+    [['正丁胺（脱保护后）','C4H11N']]);
+  teachingExample('gattermann-koch-formylation','Gattermann–Koch Formylation','Gattermann–Koch 甲酰化', [['甲苯']], [['甲基苯甲醛','C8H8O']]);
+  teachingExample('glaser-coupling','Glaser Coupling','Glaser 偶联', [['苯乙炔']], [['1,4-二苯基丁-1,3-二炔','C16H10',0.5]]);
+  teachingExample('grignard-addition','Grignard Addition','Grignard 加成', [['苯甲醛'],['苯基溴化镁','C6H5BrMg']], [['二苯甲醇（水解后）','C13H12O']]);
+  teachingExample('hantzsch-dihydropyridine-synthesis','Hantzsch Dihydropyridine Synthesis','Hantzsch 二氢吡啶合成', [['苯甲醛'],['乙酰乙酸乙酯','乙酰乙酸乙酯',2],['乙酸铵','C2H7NO2']],
+    [['Hantzsch 二氢吡啶二酯','C19H23NO4']]);
+  teachingExample('henry-reaction','Henry Reaction','Henry 加成', [['苯甲醛'],['硝基甲烷']], [['2-硝基-1-苯基乙醇','C8H9NO3']]);
+  teachingExample('hofmann-rearrangement','Hofmann Rearrangement','Hofmann 重排', [['苯甲酰胺','C7H7NO']], [['苯胺','苯胺']]);
+  teachingExample('horner-wadsworth-emmons-olefination','Horner–Wadsworth–Emmons Olefination','Horner–Wadsworth–Emmons 烯化', [['苯甲醛'],['膦酰基乙酸乙酯的二乙酯','C8H17O5P']],
+    [['(E)-肉桂酸乙酯','C11H12O2']]);
+  teachingExample('jones-oxidation','Jones Oxidation','Jones 氧化', [['环己醇','C6H12O']], [['环己酮','环己酮']]);
+  teachingExample('knoevenagel-condensation','Knoevenagel Condensation','Knoevenagel 缩合', [['苯甲醛'],['丙二腈','C3H2N2']], [['亚苄基丙二腈','C10H6N2']]);
+  teachingExample('kolbe-schmitt-carboxylation','Kolbe–Schmitt Carboxylation','Kolbe–Schmitt 羧化', [['苯酚钠','C6H5NaO'],['二氧化碳','CO2']],
+    [['水杨酸（酸化后）','C7H6O3']]);
+  teachingExample('kornblum-oxidation','Kornblum Oxidation','Kornblum 氧化', [['溴化苄']], [['苯甲醛','苯甲醛']]);
+  teachingExample('krapcho-dealkoxycarbonylation','Krapcho Dealkoxycarbonylation','Krapcho 脱烷氧羰基化', [['2-甲基丙二酸二乙酯','C8H14O4']], [['丙酸乙酯','C5H10O2']]);
+  teachingExample('kumada-coupling','Kumada Coupling','Kumada 偶联', [['溴苯'],['甲基溴化镁','CH3BrMg']], [['甲苯','甲苯']]);
+  teachingExample('ley-oxidation','Ley Oxidation','Ley 氧化', [['苯甲醇']], [['苯甲醛','苯甲醛']]);
+  teachingExample('luche-reduction','Luche Reduction','Luche 还原', [['环己-2-烯-1-酮','C6H8O']], [['环己-2-烯-1-醇','C6H10O']]);
+  teachingExample('malonic-ester-synthesis','Malonic Ester Synthesis','丙二酸酯合成', [['丙二酸二乙酯','C7H12O4'],['溴化苄','C7H7Br']],
+    [['3-苯基丙酸','C9H10O2']]);
+  teachingExample('mcmurry-coupling','McMurry Coupling','McMurry 偶联', [['苯甲醛']], [['二苯乙烯','C14H12',0.5]]);
+  teachingExample('meerwein-ponndorf-verley-reduction','Meerwein–Ponndorf–Verley Reduction','Meerwein–Ponndorf–Verley 还原', [['环己酮'],['异丙醇']],
+    [['环己醇','C6H12O']]);
+  teachingExample('michael-addition','Michael Addition','Michael 加成', [['丙二酸二乙酯','C7H12O4'],['甲基乙烯基酮']],
+    [['Michael 1,4-加成物','C11H18O5']]);
+  teachingExample('michaelis-arbuzov-reaction','Michaelis–Arbuzov Reaction','Michaelis–Arbuzov 反应', [['亚磷酸三乙酯'],['溴乙烷']],
+    [['乙基膦酸二乙酯','C6H15O3P']]);
+  teachingExample('mitsunobu-esterification','Mitsunobu Esterification','Mitsunobu 酯化', [['苯甲醇'],['苯甲酸']], [['苯甲酸苄酯','C14H12O2']]);
+  teachingExample('miyaura-borylation','Miyaura Borylation','Miyaura 硼化', [['4-溴苯甲醚'],['双联频哪醇硼酸酯','C12H24B2O4']],
+    [['4-甲氧基苯硼酸频哪醇酯','C13H19BO3']]);
+  teachingExample('morita-baylis-hillman-reaction','Morita–Baylis–Hillman Reaction','Morita–Baylis–Hillman 反应', [['苯甲醛'],['丙烯酸甲酯']],
+    [['α-(羟基苯基甲基)丙烯酸甲酯','C11H12O3']], [['catalyst','DABCO','DABCO','']]);
+  teachingExample('nazarov-cyclization','Nazarov Cyclization','Nazarov 环化', [['二乙烯基酮','C5H6O']], [['环戊-2-烯-1-酮','C5H6O']]);
+  teachingExample('negishi-coupling','Negishi Coupling','Negishi 偶联', [['碘苯'],['乙基溴化锌','C2H5BrZn']], [['乙苯','乙苯']]);
+  teachingExample('oppenauer-oxidation','Oppenauer Oxidation','Oppenauer 氧化', [['环己醇','C6H12O'],['丙酮']], [['环己酮','环己酮']]);
+  teachingExample('paal-knorr-furan-synthesis','Paal–Knorr Furan Synthesis','Paal–Knorr 呋喃合成', [['2,5-己二酮','C6H10O2']], [['2,5-二甲基呋喃','C6H8O']]);
+  teachingExample('paal-knorr-pyrrole-synthesis','Paal–Knorr Pyrrole Synthesis','Paal–Knorr 吡咯合成', [['2,5-己二酮','C6H10O2'],['苄胺','C7H9N']],
+    [['N-苄基-2,5-二甲基吡咯','C13H15N']]);
+  teachingExample('perkin-condensation','Perkin Condensation','Perkin 缩合', [['苯甲醛'],['乙酸酐']], [['肉桂酸','C9H8O2']]);
+  teachingExample('peterson-olefination','Peterson Olefination','Peterson 烯化', [['苯甲醛'],['三甲基硅基甲基氯化镁','C4H11ClMgSi']], [['苯乙烯','苯乙烯']]);
+  teachingExample('pictet-spengler-cyclization','Pictet–Spengler Cyclization','Pictet–Spengler 环化', [['色胺','C10H12N2'],['乙醛','C2H4O']], [['1-甲基四氢-β-咔啉','C12H14N2']]);
+  teachingExample('pinacol-rearrangement','Pinacol Rearrangement','频哪醇重排', [['频哪醇','C6H14O2']], [['频哪酮','C6H12O']]);
+  teachingExample('pinnick-oxidation','Pinnick Oxidation','Pinnick 氧化', [['苯甲醛']], [['苯甲酸','苯甲酸']]);
+  teachingExample('prilezhaev-epoxidation','Prilezhaev Epoxidation','Prilezhaev 环氧化', [['环己烯']], [['环氧环己烷','C6H10O']]);
+  teachingExample('reformatsky-reaction','Reformatsky Reaction','Reformatsky 反应', [['苯甲醛'],['溴乙酸乙酯','C4H7BrO2']],
+    [['3-羟基-3-苯基丙酸乙酯','C11H14O3']]);
+  teachingExample('reimer-tiemann-formylation','Reimer–Tiemann Formylation','Reimer–Tiemann 甲酰化', [['苯酚','C6H6O'],['氯仿']], [['水杨醛','C7H6O2']]);
+  teachingExample('ring-closing-metathesis','Ring-Closing Metathesis','烯烃关环复分解', [['二烯丙基丙二酸二乙酯','C13H20O4']],
+    [['环戊-3-烯-1,1-二甲酸二乙酯','C11H16O4']]);
+  teachingExample('ritter-reaction','Ritter Reaction','Ritter 反应', [['叔丁醇'],['乙腈']], [['N-叔丁基乙酰胺','C6H13NO']]);
+  teachingExample('robinson-annulation','Robinson Annulation','Robinson 环化', [['2-甲基环己酮','C7H12O'],['甲基乙烯基酮']],
+    [['Robinson 双环烯酮','C11H16O']]);
+  teachingExample('sakurai-allylation','Sakurai Allylation','Sakurai 烯丙基化', [['苯甲醛'],['烯丙基三甲基硅烷','C6H14Si']],
+    [['1-苯基丁-3-烯-1-醇','C10H12O']]);
+  teachingExample('sandmeyer-reaction','Sandmeyer Reaction','Sandmeyer 反应', [['苯胺']], [['氯苯','氯苯']]);
+  teachingExample('schotten-baumann-reaction','Schotten–Baumann Reaction','Schotten–Baumann 反应', [['苯甲酰氯'],['苯胺']], [['苯甲酰苯胺','C13H11NO']]);
+  teachingExample('simmons-smith-cyclopropanation','Simmons–Smith Cyclopropanation','Simmons–Smith 环丙烷化', [['环己烯'],['二碘甲烷','CH2I2']], [['二环[4.1.0]庚烷','C7H12']]);
+  teachingExample('staudinger-reduction','Staudinger Reduction','Staudinger 还原', [['叠氮化苄','C7H7N3'],['三苯基膦']],
+    [['苄胺（水解后）','C7H9N']]);
+  teachingExample('stephen-aldehyde-synthesis','Stephen Aldehyde Synthesis','Stephen 醛合成', [['苯甲腈']], [['苯甲醛','苯甲醛']]);
+  teachingExample('stille-coupling','Stille Coupling','Stille 偶联', [['碘苯'],['三丁基乙烯基锡','C14H30Sn']], [['苯乙烯','苯乙烯']]);
+  teachingExample('stork-enamine-alkylation','Stork Enamine Alkylation','Stork 烯胺合成', [['环己酮'],['吡咯烷','吡咯烷',1.05],['丙烯酸甲酯','丙烯酸甲酯',1.5]],
+    [['3-(2-氧代环己基)丙酸甲酯（水解后）','C10H16O3']]);
+  teachingExample('strecker-amino-acid-synthesis','Strecker Amino Acid Synthesis','Strecker 氨基酸合成', [['苯甲醛']], [['苯甘氨酸（水解后）','C8H9NO2']]);
+  teachingExample('swern-oxidation','Swern Oxidation','Swern 氧化', [['苯甲醇']], [['苯甲醛','苯甲醛']]);
+  teachingExample('tishchenko-reaction','Tishchenko Reaction','Tishchenko 歧化', [['乙醛','C2H4O']], [['乙酸乙酯','乙酸乙酯',0.5]]);
+  teachingExample('ullmann-ether-synthesis','Ullmann Ether Synthesis','Ullmann 芳醚合成', [['碘苯'],['苯酚','C6H6O']], [['二苯醚','C12H10O']]);
+  teachingExample('vilsmeier-haack-formylation','Vilsmeier–Haack Formylation','Vilsmeier–Haack 甲酰化', [['苯甲醚'],['N,N-二甲基甲酰胺']],
+    [['4-甲氧基苯甲醛','C8H8O2']], [['additive','三氯氧磷','三氯氧磷','']]);
+  teachingExample('von-pechmann-condensation','von Pechmann Condensation','von Pechmann 缩合', [['间苯二酚','C6H6O2'],['乙酰乙酸乙酯']], [['7-羟基-4-甲基香豆素','C10H8O3']]);
+  teachingExample('wacker-oxidation','Wacker Oxidation','Wacker 氧化', [['1-辛烯','C8H16']], [['2-辛酮','C8H16O']]);
+  teachingExample('weinreb-ketone-synthesis','Weinreb Ketone Synthesis','Weinreb 酮合成', [['N-甲氧基-N-甲基苯甲酰胺','C9H11NO2'],['甲基溴化镁','CH3BrMg']], [['苯乙酮','苯乙酮']]);
+  teachingExample('williamson-ether-synthesis','Williamson Ether Synthesis','Williamson 醚合成', [['苯酚钠','C6H5NaO'],['碘甲烷']], [['苯甲醚','苯甲醚']]);
+  teachingExample('wittig-olefination','Wittig Olefination','Wittig 烯化', [['苯甲醛'],['三苯基亚甲基膦','C19H17P']], [['苯乙烯','苯乙烯']]);
+  teachingExample('wohl-ziegler-bromination','Wohl–Ziegler Bromination','Wohl–Ziegler 苄位溴化', [['甲苯']], [['溴化苄','溴化苄']]);
+  teachingExample('wolff-kishner-reduction','Wolff–Kishner Reduction','Wolff–Kishner 还原', [['苯乙酮']], [['乙苯','乙苯']]);
+  teachingExample('wurtz-coupling','Wurtz Coupling','Wurtz 偶联', [['溴乙烷']], [['正丁烷','C4H10',0.5]]);
+  const references=root.ChemDoseExampleConditions??require('./example-conditions.js');
+  for(const template of templates){
+    const {support,...conditions}=references[template.id];
+    Object.assign(template,conditions);
+    template.rows.push(...support);
+  }
+  const data={templates};
+  root.ChemDoseReactions=data;
+  if(typeof module!=='undefined'&&module.exports)module.exports=data;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const C = window.ChemDoseCore, $ = id => document.getElementById(id);
+  const STORAGE = 'chemdose-reaction-v1';
+  const INPUT_TYPES = [['auto','自动识别'],['formula','分子式'],['smiles','SMILES'],['name','常用名称'],['cas','CAS 号'],['manual','手动']];
+  const GROUPS = [{key:'reactant',name:'反应物',hint:'底物与主要反应组分',add:'添加反应物'},{key:'catalyst',name:'催化剂及配体',hint:'分行填写，默认 mol%',add:'添加催化剂 / 配体'},{key:'additive',name:'添加剂',hint:'碱、酸、氧化剂等',add:'添加添加剂'}];
+  const COMPOUND_TARGETS = [
+    {group:'reactant', label:'反应物'},
+    {group:'catalyst', label:'催化剂', role:'催化剂'},
+    {group:'catalyst', label:'配体', role:'配体'},
+    {group:'additive', label:'添加剂'},
+  ];
+  const {templates}=window.ChemDoseReactions;
+  const defaultTemplateId='suzuki-miyaura-coupling';
+  const choices=new Map([...templates]
+    .sort((a,b)=>a.name.localeCompare(b.name,'en'))
+    .map(template=>[template.id,template]));
+  const previousCitedTitles=new Map([
+    ['Aldol Reaction','aldol-addition'],
+    ['Diels-Alder Cycloaddition','diels-alder-cycloaddition'],
+    ['Heck Reaction','mizoroki-heck-coupling'],
+    ['Pictet-Spengler Tetrahydroisoquinoline Synthesis','pictet-spengler-cyclization'],
+    ['Sonogashira Cross-Coupling','sonogashira-coupling'],
+    ['Stork Enamine Synthesis','stork-enamine-alkylation'],
+    ['Suzuki Cross-Coupling (Suzuki-Miyaura Cross-Coupling)','suzuki-miyaura-coupling'],
+  ]);
+  let counter = 0, toastTimer, saveTimer, undoAction = null, replaceMode = null, smilesLoading=false,smilesAttempted=false;
+  function row(group,values={}) { return {id:'r'+Date.now().toString(36)+(++counter),group,role:group==='catalyst'?'催化剂':'',name:'',formula:'',inputType:'auto',mw:'',ratio:group==='catalyst'?5:1,unit:group==='catalyst'?'mol%':'eq',purity:100,density:'',concentration:'',...values}; }
+  function product(values={}){return {id:'p'+Date.now().toString(36)+(++counter),name:'',formula:'',inputType:'auto',mw:'',stoich:1,isolated:'',massUnit:'mg',...values};}
+  const findRow=id=>[...state.rows,...state.products].find(r=>r.id===id);
+  function example(template=choices.get(defaultTemplateId)) {
+    const rows=template.rows.map(([group,name,formula,ratio=1,role])=>row(group,{
+      name,formula,ratio,role:role??(group==='catalyst'?'催化剂':''),...(ratio===''?{referenceOnly:true}:{}),
+    }));
+    const products=(template.products||[template.product]).map(([name,formula,stoich=1])=>product({name,formula,stoich}));
+    const catalystNote=rows.some(r=>r.group==='catalyst')?'':template.catalystNote||'';
+    return {version:2,name:template.name,solvent:template.solvent,conditions:template.conditions||'',catalystNote,templateKey:template.id,note:template.note,scale:0.2,scaleUnit:'mmol',referenceId:rows[0].id,advanced:false,isExample:true,rows,products};
+  }
+  function fresh() { const r=row('reactant'); return {version:2,name:'',solvent:'',conditions:'',note:'',scale:0.2,scaleUnit:'mmol',referenceId:r.id,advanced:false,isExample:false,rows:[r],products:[product()]}; }
+  function tableScheme(recipe){
+    const joinNames=rows=>rows.map(r=>r.name.trim()).filter(Boolean).join(' + ');
+    return [joinNames(recipe.rows.filter(r=>r.group==='reactant')),joinNames(recipe.products)];
+  }
+  function schemeText([left,right]){
+    return left||right?(left||'反应物')+' → '+(right||'产物'):'';
+  }
+  function restore() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORAGE));
+      if (!s || ![1,2].includes(s.version) || !Array.isArray(s.rows) || s.rows.length>100 || !['mmol','umol','mol','mg','g'].includes(s.scaleUnit)) return null;
+      if (!s.rows.every(r=>r && typeof r.id==='string' && GROUPS.some(g=>g.key===r.group) && ['eq','mol%'].includes(r.unit) && ['name','formula'].every(k=>typeof r[k]==='string' && r[k].length<=500))) return null;
+      if (new Set(s.rows.map(r=>r.id)).size!==s.rows.length) return null;
+      const reactants=s.rows.filter(r=>r.group==='reactant');
+      if (reactants.length?!reactants.some(r=>r.id===s.referenceId):s.referenceId!=null) return null;
+      s.solvent??='';
+      for (const key of ['name','solvent','conditions','note']) if(typeof s[key]!=='string' || s[key].length>1000) return null;
+      if(s.version===1){for(const r of s.rows){r.inputType='auto';try{C.resolveCompound(r.formula);}catch(e){if(e.message.includes('可能同时'))r.inputType='formula';}}s.products=[product()];s.version=2;}
+      if(!Array.isArray(s.products)||s.products.length>30||!s.products.every(p=>p&&typeof p.id==='string'&&typeof p.formula==='string'&&typeof p.name==='string'&&p.formula.length<=500&&p.name.length<=500&&['mg','g'].includes(p.massUnit)))return null;
+      if(![...s.rows,...s.products].every(r=>INPUT_TYPES.some(([mode])=>mode===r.inputType)))return null;
+      if(new Set([...s.rows,...s.products].map(r=>r.id)).size!==s.rows.length+s.products.length)return null;
+      if(typeof s.templateKey==='number'||(s.isExample&&s.templateKey===undefined)){
+        const entry=choices.get(previousCitedTitles.get(s.name))??templates.find(template=>template.alias===s.name||template.name===s.name);
+        if(entry&&s.templateKey===undefined)return {...example(entry),advanced:!!s.advanced};
+        s.templateKey=entry?.id??null;
+        if(entry&&s.isExample)s.name=entry.name;
+      }
+      if(s.isExample){
+        s.note=s.note.replace(/^目录第 \d+ 页。(?=示例参数用于投料换算演示。$)/,'');
+      }
+      s.advanced = !!s.advanced; return s;
+    } catch (_) { return null; }
+  }
+  let state = restore() || example(), latest = null;
+  const fmt = (n,d=3) => n==null || !Number.isFinite(n) ? '—' : n!==0 && (Math.abs(n)<1e-9 || Math.abs(n)>=1e9) ? n.toExponential(3) : n.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:n!==0 && Math.abs(n)<0.1 ? Math.min(12,Math.max(d,2-Math.floor(Math.log10(Math.abs(n))))):d});
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state));$('save-status').textContent='当前配方自动保存在此浏览器';}catch(_){$('save-status').textContent='浏览器未允许保存，请导出投料表保留记录';}},250);
+  }
+  function toast(message,undo=null) {
+    clearTimeout(toastTimer); $('toast-message').textContent=message; $('toast').hidden=false; undoAction=undo; $('undo').hidden=!undo;
+    toastTimer=setTimeout(()=>{$('toast').hidden=true;undoAction=null;},undo?9000:4500);
+  }
+  function element(tag,className,text) { const e=document.createElement(tag);if(className)e.className=className;if(text!=null)e.textContent=text;return e; }
+  function input(row,field,label,options={}) {
+    const e=element(options.select?'select':'input',options.className||'');e.dataset.row=row.id;e.dataset.field=field;e.setAttribute('aria-label',label);
+    if(options.select) for(const [value,text] of options.select){const opt=element('option','',text);opt.value=value;e.append(opt);}
+    else {e.type=options.numeric?'number':'text';if(options.numeric){e.min='0';e.step='any';e.inputMode='decimal';}else e.maxLength=field==='name'?180:500;e.autocomplete='off';if(options.placeholder)e.placeholder=options.placeholder;}
+    e.value=row[field] == null?'':row[field];return e;
+  }
+  function compoundCells(r,tr){
+    const td=element('td','compound-cell'),field=input(r,'formula','分子式、SMILES、常用名称或 CAS 号',{className:'formula-input',placeholder:'输入化合物'});
+    const meta=element('div','compound-meta'),select=input(r,'inputType','化合物输入类型',{select:INPUT_TYPES,className:'input-type'}),recognized=element('div','recognized-formula');recognized.dataset.recognition=r.id;
+    const physical=element('div','physical-info');physical.dataset.physical=r.id;physical.id='physical-'+r.id;
+    const error=element('div','row-error');error.dataset.error=r.id;error.id='error-'+r.id;field.setAttribute('aria-describedby',physical.id+' '+error.id);meta.append(select);td.append(field,meta,recognized,physical,error);tr.append(td);
+    const mw=element('td');mw.append(input(r,'mw','摩尔质量，单位 g/mol',{numeric:true,className:'mw-input',placeholder:'手动输入'}));const mode=element('span','mw-mode');mode.dataset.mode=r.id;mw.append(mode);tr.append(mw);
+  }
+  function deleteButton(r,kind='reagent'){
+    const td=element('td'),b=element('button','row-delete');b.type='button';b.dataset[kind==='product'?'removeProduct':'remove']=r.id;b.setAttribute('aria-label','删除'+(r.name||'此组分'));b.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M7 5V2h6v3M5 5l1 13h8l1-13M8 8v7m4-7v7"/></svg>';td.append(b);return td;
+  }
+  function renderRows(focusId) {
+    const body=$('reagent-body'); body.replaceChildren();
+    for(const group of GROUPS) {
+      const rows=state.rows.filter(r=>r.group===group.key), head=element('tr','group-row '+group.key), cell=element('td');cell.colSpan=state.advanced?12:9;
+      const inner=element('div','group-inner'),label=element('div','group-name');label.append(element('span','group-indicator'),element('span','',group.name),element('span','group-count',String(rows.length)),element('span','group-description',group.hint));
+      const add=element('button','add-row','＋ '+group.add);add.type='button';add.dataset.add=group.key;inner.append(label,add);cell.append(inner);head.append(cell);body.append(head);
+      if(!rows.length){const empty=element('tr','empty-row'),td=element('td','',group.key==='catalyst'?'无需催化剂或配体时，可留空此区域。':'按需要添加组分。');td.colSpan=state.advanced?12:9;empty.append(td);body.append(empty);}
+      for(const r of rows) {
+        const tr=element('tr','data-row');tr.dataset.id=r.id;
+        const ref=element('td','center');if(r.group==='reactant'){const radio=element('input');radio.type='radio';radio.name='reference';radio.value=r.id;radio.checked=r.id===state.referenceId;radio.setAttribute('aria-label','将'+(r.name||'此反应物')+'设为基准');ref.append(radio);}tr.append(ref);
+        const name=element('td');name.append(input(r,'name','组分名称',{placeholder:group.key==='reactant'?'例如：底物 1':group.key==='catalyst'?'例如：催化剂':'例如：碱'}));if(group.key==='catalyst')name.append(input(r,'role','催化剂或配体',{select:[['催化剂','催化剂'],['配体','配体']],className:'role-select'}));tr.append(name);
+        compoundCells(r,tr);
+        const ratioCell=element('td'),ratio=element('div','ratio-input');ratio.append(input(r,'ratio','投料比例',{numeric:true}),input(r,'unit','比例单位',{select:[['eq','eq'],['mol%','mol%']]}));if(r.id===state.referenceId){ratio.classList.add('reference');ratio.firstChild.readOnly=true;ratio.lastChild.disabled=true;}ratioCell.append(ratio);tr.append(ratioCell);
+        for(const [field,label,placeholder] of [['purity','纯度，单位 %','100'],['density','密度，单位 g/mL','选填'],['concentration','储备液有效浓度，单位 mol/L','选填']]){const td=element('td','advanced-col');const e=input(r,field,label,{numeric:true,placeholder});if(field==='purity')e.max='100';td.append(e);tr.append(td);}
+        for(const [field,cls] of [['n','numeric-cell'],['mass','numeric-cell mass'],['volume','numeric-cell']]){const td=element('td',cls);const result=element('span','','—');result.dataset.result=field;result.dataset.for=r.id;td.append(result);if(field==='mass'||field==='volume'){const small=element('span','mass-label');small.dataset[field+'Label']=r.id;td.append(small);}tr.append(td);}
+        tr.append(deleteButton(r));body.append(tr);
+      }
+    }
+    recalculate();if(focusId){const rowEl=Array.from(body.querySelectorAll('tr.data-row')).find(e=>e.dataset.id===focusId);rowEl?.querySelector('input[data-field=name]')?.focus();}
+  }
+  function renderProducts(focusId){
+    const body=$('product-body');body.replaceChildren();$('product-count').textContent=state.products.length+' 个产物';
+    if(!state.products.length){const tr=element('tr','empty-row'),td=element('td','','点击“添加产物”开始计算理论产量与收率。');td.colSpan=9;tr.append(td);body.append(tr);}
+    for(const p of state.products){
+      const tr=element('tr','product-data-row');tr.dataset.id=p.id;const name=element('td');name.append(input(p,'name','产物名称',{placeholder:'例如：产物 1'}));tr.append(name);compoundCells(p,tr);
+      const ratio=element('td');ratio.append(input(p,'stoich','产物计量比，mol 产物每 mol 基准',{numeric:true}));tr.append(ratio);
+      for(const field of ['n','theoreticalMass']){const td=element('td','numeric-cell'+(field==='theoreticalMass'?' theoretical-mass':'')),v=element('span','','—');v.dataset.productResult=field;td.append(v);tr.append(td);}
+      const actual=element('td'),box=element('div','isolated-input');box.append(input(p,'isolated','实际分离质量',{numeric:true,placeholder:'测定后填写'}),input(p,'massUnit','分离质量单位',{select:[['mg','mg'],['g','g']]}));const massError=element('div','row-error');massError.dataset.yieldError=p.id;actual.append(box,massError);tr.append(actual);
+      const yieldCell=element('td','numeric-cell mass yield-cell'),v=element('strong','yield-value','—');v.dataset.productResult='yieldPercent';const note=element('span','yield-note');note.dataset.yieldNote=p.id;yieldCell.append(v,note);tr.append(yieldCell,deleteButton(p,'product'));body.append(tr);
+    }
+    recalculate();if(focusId)Array.from(body.querySelectorAll('tr.product-data-row')).find(e=>e.dataset.id===focusId)?.querySelector('input[data-field=name]')?.focus();
+  }
+  function renderScheme() {
+    $('reaction-name-display').textContent=state.name||'未命名反应';$('example-label').hidden=!state.isExample;
+    const sides=tableScheme(state),[left,right]=sides;
+    $('reaction-equation').value=schemeText(sides);
+    $('scheme-left').textContent=left||'反应物';$('scheme-right').textContent=right||'产物';
+    const catalysts=state.rows.filter(r=>r.group==='catalyst'&&r.name)
+      .map(r=>r.name+'（'+(r.ratio===''?'用量待填':fmt(Number(r.ratio))+' '+r.unit)+'）');
+    $('scheme-catalysts').textContent=catalysts.join(' / ')||state.catalystNote||'';
+    $('scheme-additives').textContent=state.rows
+      .filter(row=>row.group==='additive')
+      .map(row=>row.name.trim()||row.formula.trim())
+      .filter(Boolean)
+      .join(' + ');
+    $('scheme-solvent').textContent=state.solvent?'溶剂：'+state.solvent:'';
+    $('scheme-conditions').textContent=state.conditions||(state.solvent?'':'溶剂 · 温度 · 时间');
+    $('scheme-note').textContent=state.note;
+    const source=choices.get(state.templateKey)?.source;
+    $('scheme-source').hidden=!source;
+    if(source)$('scheme-source').href=source;
+  }
+  function physicalPhase(physical){
+    if(!physical)return '';
+    return physical.phase==='liquid'?'液体':'室温固体';
+  }
+  function renderPhysical(line,physical,fallback=''){
+    line.textContent=physicalPhase(physical)||fallback;
+    if(!physical)return;
+    if(physical.density)line.append(' · 参考密度 '+physical.density+' g/mL（'+physical.temperature+' °C）');
+    const source=element('a','','来源');
+    source.href=physical.url;source.target='_blank';source.rel='noopener noreferrer';
+    line.append(' · ',source);
+  }
+  function syncCompound(r,tr,result){
+    const field=tr.querySelector('[data-field=formula]'),mw=tr.querySelector('[data-field=mw]'),line=tr.querySelector('[data-recognition]');
+    field.placeholder=r.inputType==='cas'?'例如 64-17-5':'输入化合物';
+    let compound=null,recognitionError='';try{compound=C.compoundProperties(r);}catch(e){recognitionError=e.message;}
+    const auto=!!compound?.recognized;mw.readOnly=auto;if(auto)mw.value=fmt(compound.mw,3);else if(document.activeElement!==mw)mw.value=r.mw;
+    tr.querySelector('[data-mode]').textContent=auto?'自动计算':'可手动输入';mw.title=auto?'选择输入类型“手动”可覆盖摩尔质量':'';
+    line.textContent=auto?'识别：'+compound.formula+' · '+compound.source+(compound.source.startsWith('CAS')?' · '+compound.name:''):compound?.warning?'未匹配 · 已采用手动摩尔质量':compound?'已采用手动摩尔质量':'';line.classList.toggle('manual-recognition',!auto);
+    renderPhysical(tr.querySelector('[data-physical]'),compound?.physical,auto?'物态未确认':'');
+    const err=tr.querySelector('[data-error]'),incomplete=!r.formula.trim()&&(r.mw===''||r.mw==null);err.textContent=result?.error||recognitionError;err.hidden=!err.textContent;err.classList.toggle('incomplete',incomplete);field.setAttribute('aria-invalid',recognitionError&&!incomplete?'true':'false');
+    return recognitionError;
+  }
+  function recalculate() {
+    latest=C.calculate(state);const byId=new Map(latest.rows.map(r=>[r.id,r]));let needsSmiles=false;
+    for(const r of state.rows){
+      const tr=Array.from($('reagent-body').querySelectorAll('tr.data-row')).find(e=>e.dataset.id===r.id);if(!tr)continue;
+      const result=byId.get(r.id),error=syncCompound(r,tr,result);if(error.includes('需加载完整识别组件'))needsSmiles=true;
+      for(const field of ['n','mass','volume']){const span=tr.querySelector('[data-result='+field+']');span.textContent=result.error?'—':fmt(result[field]);span.parentElement.classList.toggle('error-result',!!result.error);}
+      tr.querySelector('[data-mass-label]').textContent=result.pending?'用量待填':!result.error&&result.concentration!==null?'纯溶质':'';
+      tr.querySelector('[data-volume-label]').textContent=result.volume!=null&&result.referenceDensity!=null?'按参考密度':'';
+      tr.querySelector('[data-field=ratio]').placeholder=result.pending?'待填':'';
+      const densityField=tr.querySelector('[data-field=density]');
+      densityField.placeholder=result.referenceDensity!=null?String(result.referenceDensity):'选填';
+      densityField.title=result.referenceDensity!=null?'参考密度（'+result.physical.temperature+' °C），可填写实测值覆盖':'可填写样品的实测密度';
+      tr.querySelector('[data-field=purity]').title=r.concentration!==''?'储备液体积按有效浓度计算，质量列显示纯溶质质量':'';
+    }
+    const products=new Map(latest.products.map(p=>[p.id,p]));
+    for(const p of state.products){
+      const tr=Array.from($('product-body').querySelectorAll('tr.product-data-row')).find(e=>e.dataset.id===p.id);if(!tr)continue;
+      const result=products.get(p.id),error=syncCompound(p,tr,result);if(error.includes('需加载完整识别组件'))needsSmiles=true;
+      for(const field of ['n','theoreticalMass','yieldPercent']){const span=tr.querySelector('[data-product-result='+field+']');span.textContent=result.error?'—':fmt(result[field],field==='yieldPercent'?1:3);}
+      const over=!!result.yieldOverLimit;tr.querySelector('.yield-cell').classList.toggle('yield-over',over);tr.querySelector('[data-yield-note]').textContent=over?'超过 100%，请核对质量与产物形式':!result.error&&result.yieldPercent==null&&!result.yieldError?'尚未测定':'';
+      const e=tr.querySelector('[data-yield-error]');e.textContent=result.yieldError||'';e.hidden=!e.textContent;
+    }
+    const reference=state.rows.find(r=>r.id===state.referenceId);$('reference-label').textContent=reference?(reference.name||'基准反应物')+' = 1.00 eq':'选择一个反应物作为基准';
+    $('base-amount').textContent=latest.base===null?'—':fmt(latest.base)+' mmol';$('scale-error').hidden=!latest.scaleError;$('scale-error').textContent=latest.scaleError;
+    const errors=latest.rows.filter(r=>r.error).length;
+    const pending=latest.rows.filter(r=>r.pending).length;
+    $('result-status').textContent=latest.valid?(pending?'还有 '+pending+' 项用量待填':'投料表已就绪'):latest.scaleError?'请完善反应规模':'还有 '+errors+' 个组分待完善';
+    $('result-detail').textContent=latest.valid?state.rows.length+' 个投料组分 · '+state.products.length+' 个产物 · 即时计算':'填写完整后即可复制或导出投料表';
+    const complete=latest.valid&&!pending;
+    $('status-icon').textContent=complete?'✓':'!';$('status-icon').parentElement.classList.toggle('incomplete',!complete);
+    renderScheme();save();if(needsSmiles&&!smilesAttempted&&!smilesLoading)loadSmiles();
+  }
+  function renderAll(openEditor=false) {
+    for(const e of document.querySelectorAll('[data-state]'))e.value=state[e.dataset.state];$('advanced').checked=state.advanced;document.body.classList.toggle('show-advanced',state.advanced);$('advanced-note').hidden=!state.advanced;
+    $('reaction-editor').hidden=!openEditor;$('edit-reaction').textContent=openEditor?'收起编辑':'编辑描述';$('edit-reaction').setAttribute('aria-expanded',String(openEditor));renderRows();renderProducts();
+  }
+  function markEdited(){state.isExample=false;}
+  document.addEventListener('input',event=>{
+    const e=event.target;if(e.dataset.state){state[e.dataset.state]=e.value;markEdited();recalculate();return;}
+    if(e.dataset.row&&e.dataset.field&&e.tagName==='INPUT'){const r=findRow(e.dataset.row);if(r){r[e.dataset.field]=e.value;markEdited();recalculate();}}
+  });
+  document.addEventListener('change',event=>{
+    const e=event.target;
+    if(e.name==='reference'){try{C.changeReference(state,e.value);markEdited();renderAll(!$('reaction-editor').hidden);toast('已更换基准，保持各组分投料量');}catch(err){e.checked=false;renderRows();toast(err.message);}return;}
+    if(e.id==='advanced'){state.advanced=e.checked;document.body.classList.toggle('show-advanced',state.advanced);$('advanced-note').hidden=!state.advanced;renderRows();save();return;}
+    if(e.dataset.state){state[e.dataset.state]=e.value;markEdited();recalculate();return;}
+    if(e.dataset.row&&e.dataset.field&&e.tagName==='SELECT'){const r=findRow(e.dataset.row);if(!r)return;if(e.dataset.field==='unit'){const value=Number(r.ratio);r.ratio=r.ratio!==''&&Number.isFinite(value)?Number((e.value==='mol%'?value*100:value/100).toPrecision(12)):r.ratio;}if(e.dataset.field==='inputType'&&e.value==='manual'){try{r.mw=C.compoundProperties(r).mw;}catch(_){}}r[e.dataset.field]=e.value;markEdited();if(e.dataset.field==='unit'){renderRows();}else{recalculate();}}
+  });
+  function sortedRows(){return GROUPS.flatMap(g=>state.rows.filter(r=>r.group===g.key));}
+  function tableData() {
+    const results=new Map(latest.rows.map(r=>[r.id,r]));
+    const data=[['类别','组分名称','基准','原始输入','输入类型','识别的分子式','识别来源','摩尔质量 (g/mol)','比例','比例单位','纯度 (%)','密度 (g/mL)','储备液有效浓度 (mol/L)','物质的量 (mmol)','投料质量 (mg)','量取体积 (μL)','质量含义','参考物态','密度来源']];
+    for(const r of sortedRows()){
+      const p=results.get(r.id);
+      const densitySource=p.referenceDensity!=null?'参考密度（'+p.physical.temperature+' °C）':p.density!=null?'手动输入':'';
+      data.push([
+        r.group==='catalyst'?r.role:GROUPS.find(g=>g.key===r.group).name,
+        r.name||'未命名组分',r.id===state.referenceId?'基准':'',r.formula,r.inputType,
+        p.formula,p.source,fmt(p.mw,6),r.ratio,r.unit,r.purity,p.density??'',r.concentration,
+        p.pending?'':fmt(p.n,8),p.pending?'':fmt(p.mass,6),p.volume===null?'':fmt(p.volume,6),
+        p.pending?'用量待填':p.concentration!==null?'纯溶质质量':'按纯度修正的称量质量',physicalPhase(p.physical),densitySource,
+      ]);
+    }
+    if(state.products.length){const products=new Map(latest.products.map(p=>[p.id,p]));data.push([],['产物一览'],['产物名称','原始输入','输入类型','识别的分子式','识别来源','摩尔质量 (g/mol)','计量比 (mol/mol 基准)','理论物质的量 (mmol)','理论产量 (mg)','实际分离质量','分离质量单位','分离收率 (%)','备注']);for(const r of state.products){const p=products.get(r.id);data.push([r.name||'未命名产物',r.formula,r.inputType,p.formula||'',p.source||'',p.mw?fmt(p.mw,6):'',r.stoich,p.n==null?'':fmt(p.n,8),p.theoreticalMass==null?'':fmt(p.theoreticalMass,6),r.isolated,r.massUnit,p.yieldPercent==null?'':fmt(p.yieldPercent,6),p.error||p.yieldError||(p.yieldOverLimit?'超过 100%，请核对':'')]);}}
+    return data;
+  }
+  function exportData() {
+    if(!latest.valid){toast('请先完善规模和各组分参数');const first=Array.from($('reagent-body').querySelectorAll('.row-error')).find(e=>!e.hidden);first?.scrollIntoView({behavior:'smooth',block:'center'});return null;}
+    return tableData();
+  }
+  function metadata(){
+    return [
+      ['反应名称',state.name||'未命名反应'],
+      ['文字反应式',schemeText(tableScheme(state))],
+      ...(state.solvent?[['溶剂',state.solvent]]:[]),
+      ['溶剂与反应条件',state.conditions],
+      ['说明',state.note],
+      ['反应规模',String(state.scale)+' '+(state.scaleUnit==='umol'?'μmol':state.scaleUnit)],
+      ['基准物质的量 (mmol)',fmt(latest.base,8)],
+      ['投料基准','所有 eq / mol% 均相对于基准反应物'],
+      [],
+    ];
+  }
+  async function copyTable() {
+    const data=exportData();if(!data)return;
+    const text=[...metadata(),...data].map(row=>row.map(v=>C.safeCell(v).replace(/[\t\r\n]/g,' ')).join('\t')).join('\n');
+    try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const area=element('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.focus();area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw Error();}toast('已复制，可直接粘贴到 Excel 或实验记录中');}catch(_){toast('浏览器未允许复制，请使用导出 CSV');}
+  }
+  $('feedback-form').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=event.currentTarget;
+    const button=$('feedback-submit'),field=$('feedback-message'),status=$('feedback-status');
+    if(button.disabled)return;
+    const message=field.value.trim();
+    if(!message){status.textContent='请填写反馈内容。';field.focus();return;}
+    const body=new FormData();
+    body.set(field.name,message);
+    button.disabled=true;
+    field.readOnly=true;
+    status.textContent='正在发送…';
+    try{
+      const response=await fetch(form.action,{
+        method:form.method,
+        headers:{Accept:'application/json'},
+        body,
+        credentials:'omit',
+        signal:AbortSignal.timeout(15000),
+      });
+      if(response.status===429){
+        status.textContent='提交过于频繁，反馈内容已保留。请稍后再试。';
+        return;
+      }
+      if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw new Error('提交失败');
+      form.reset();
+      status.textContent='反馈已提交，谢谢。';
+    }catch(_){
+      status.textContent='发送失败，反馈内容已保留。请稍后重试。';
+    }finally{
+      button.disabled=false;
+      field.readOnly=false;
+    }
+  });
+  function csv() {
+    const data=exportData();if(!data)return;const content='\uFEFF'+[...metadata(),...data].map(row=>row.map(v=>'"'+C.safeCell(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8;'})),link=element('a');link.href=url;link.download=(state.name||'反应投料表').replace(/[\\/:*?"<>|]/g,'_').slice(0,100)+'_投料表.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV 已导出');
+  }
+  function appendReagent(r){
+    if(state.rows.length>=100)return false;
+    state.rows.push(r);
+    if(r.group==='reactant'&&!state.referenceId)state.referenceId=r.id;
+    return true;
+  }
+  function addKnownCompound(button){
+    const compound=C.compounds[Number(button.dataset.addCompound)];
+    const {group,label,role}=COMPOUND_TARGETS[Number(button.dataset.compoundTarget)];
+    const properties={name:compound.name,formula:compound.name,inputType:'name'};
+    const reference=group==='reactant'?findRow(state.referenceId):null;
+    if(reference&&!reference.name.trim()&&!reference.formula.trim()&&(reference.mw===''||reference.mw==null)){
+      Object.assign(reference,properties);
+    }else if(!appendReagent(row(group,{...properties,...(role?{role}:{})}))){
+      $('names-status').textContent='基础版最多支持 100 个组分。';
+      return;
+    }
+    markEdited();
+    renderRows();
+    $('names-status').textContent='已添加 '+compound.name+'（'+label+'）。';
+  }
+  document.addEventListener('click',event=>{
+    const close=event.target.closest('[data-close]');if(close){$(close.dataset.close).close();return;}
+    const addCompound=event.target.closest('[data-add-compound]');if(addCompound){addKnownCompound(addCompound);return;}
+    const removeProduct=event.target.closest('[data-remove-product]');if(removeProduct){const snapshot=JSON.stringify(state);state.products=state.products.filter(p=>p.id!==removeProduct.dataset.removeProduct);markEdited();renderProducts();toast('已删除产物',()=>{state=JSON.parse(snapshot);renderAll();toast('已恢复产物');});return;}
+    const add=event.target.closest('[data-add]');if(add){const r=row(add.dataset.add);if(!appendReagent(r)){toast('基础版最多支持 100 个组分');return;}markEdited();renderRows(r.id);return;}
+    const remove=event.target.closest('[data-remove]');if(remove){const snapshot=JSON.stringify(state),r=state.rows.find(r=>r.id===remove.dataset.remove);if(r.id===state.referenceId){const next=state.rows.find(x=>x.group==='reactant'&&x.id!==r.id);if(next){try{C.changeReference(state,next.id);}catch(_){state.referenceId=next.id;next.ratio=1;next.unit='eq';}}else state.referenceId=null;}state.rows=state.rows.filter(x=>x.id!==r.id);markEdited();renderAll(!$('reaction-editor').hidden);toast('已删除'+(r.name||'组分'),()=>{state=JSON.parse(snapshot);renderAll();toast('已恢复组分');});return;}
+    const action=event.target.closest('[data-action]');if(!action)return;
+    if(action.dataset.action==='help')$('help-dialog').showModal();
+    if(action.dataset.action==='feedback')$('feedback-dialog').showModal();
+    if(action.dataset.action==='names'){$('names-status').textContent='';renderNames($('name-search').value);$('names-dialog').showModal();}
+    if(action.dataset.action==='load-smiles')loadSmiles(true);
+    if(action.dataset.action==='add-product'){if(state.products.length>=30){toast('基础版最多支持 30 个产物');return;}const p=product();state.products.push(p);markEdited();renderProducts(p.id);}
+    if(action.dataset.action==='copy')copyTable();
+    if(action.dataset.action==='csv')csv();
+    if(action.dataset.action==='print'){if(exportData())window.print();}
+    if(['new','example'].includes(action.dataset.action)){
+      replaceMode=action.dataset.action;
+      const isNew=replaceMode==='new';
+      const title=isNew?'新建反应':'载入示例';
+      $('replace-title').textContent=title;
+      $('confirm-replace').textContent=title;
+      $('example-field').hidden=isNew;
+      if(isNew)$('confirm-replace').disabled=false;
+      else renderExamples();
+      const details=isNew
+        ?'从空白配方开始，仅保留一个空白反应物行和产物行。这会替换当前配方。'
+        :'选一个示例配方，载入后可直接修改规模、当量和其他参数。这会替换当前配方。';
+      $('replace-message').textContent=details+'需要保留时，请先复制投料表或导出 CSV。';
+      $('replace-dialog').showModal();
+      if(!isNew)exampleSearch.focus();
+    }
+  });
+  $('edit-reaction').addEventListener('click',()=>{const open=$('reaction-editor').hidden;$('reaction-editor').hidden=!open;$('edit-reaction').textContent=open?'收起编辑':'编辑描述';$('edit-reaction').setAttribute('aria-expanded',String(open));if(open)$('reaction-name').focus();});
+  const exampleSelect=$('example-select');
+  const exampleSearch=$('example-search');
+  const normalizeSearch=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  function renderExamples(){
+    const selection=exampleSelect.value||defaultTemplateId;
+    const query=normalizeSearch(exampleSearch.value);
+    const ready=element('optgroup');
+    ready.label='已预填反应物';
+    for(const [key,item] of choices){
+      const searchable=normalizeSearch(item.name+' '+(item.alias||''));
+      if(query&&!searchable.includes(query))continue;
+      const option=element('option','',item.name);
+      option.value=key;
+      ready.append(option);
+    }
+    exampleSelect.replaceChildren();
+    if(ready.childElementCount)exampleSelect.append(ready);
+    if(Array.from(exampleSelect.options).some(option=>option.value===selection))exampleSelect.value=selection;
+    else if(exampleSelect.options.length)exampleSelect.selectedIndex=0;
+    $('example-count').textContent=exampleSelect.options.length+' 条结果';
+    updateExamplePreview();
+  }
+  function updateExamplePreview(){
+    const item=choices.get(exampleSelect.value);
+    $('confirm-replace').disabled=!exampleSelect.value;
+    if(!exampleSelect.value){
+      $('example-preview').textContent='没有匹配的反应，请尝试英文名称。';
+      $('example-condition-preview').textContent='';
+      return;
+    }
+    const reactants=item.rows.filter(([group])=>group==='reactant').map(([,name])=>name).join(' + ');
+    const products=(item.products||[item.product]).map(([name])=>name).join(' + ');
+    $('example-preview').textContent=schemeText([reactants,products]);
+    const catalysts=item.rows.filter(([group])=>group==='catalyst').map(([,name])=>name);
+    const system=catalysts.length?'催化体系：'+catalysts.join('、'):item.catalystNote;
+    $('example-condition-preview').textContent=[system,'溶剂：'+item.solvent].filter(Boolean).join(' · ');
+  }
+  exampleSearch.addEventListener('input',renderExamples);
+  exampleSelect.addEventListener('change',updateExamplePreview);
+  $('confirm-replace').addEventListener('click',()=>{
+    const item=choices.get(exampleSelect.value);
+    if(replaceMode==='example'&&!item)return;
+    const loadingExample=replaceMode==='example';
+    const snapshot=JSON.stringify(state);
+    state=loadingExample?example(item):fresh();
+    $('replace-dialog').close();
+    renderAll(!loadingExample);
+    toast(loadingExample?'已载入示例':'已新建反应',()=>{state=JSON.parse(snapshot);renderAll();toast('已恢复上一个配方');});
+  });
+  $('undo').addEventListener('click',()=>{const action=undoAction;undoAction=null;action?.();});
+  document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='s'){event.preventDefault();csv();}});
+  window.addEventListener('beforeprint',()=>{document.querySelectorAll('input').forEach(e=>e.setAttribute('value',e.value));});
+  function renderNames(query=''){
+    const body=$('names-list');body.replaceChildren();const q=query.trim().toLowerCase();
+    for(const [index,c] of C.compounds.entries()){
+      if(![c.name,c.formula,c.cas||'',...c.aliases].some(s=>s.toLowerCase().includes(q)))continue;
+      const entry=element('div','name-entry'),name=element('strong','',c.name),formula=element('code','',c.formula);
+      const aliases=element('span','',[...c.aliases,c.cas&&'CAS '+c.cas].filter(Boolean).join(' / '));
+      const physical=element('div','physical-info');
+      renderPhysical(physical,c.physical);
+      const actions=element('div','name-entry-actions');
+      for(const [target,{label}] of COMPOUND_TARGETS.entries()){
+        const button=element('button','button',label);
+        button.type='button';
+        button.dataset.addCompound=index;
+        button.dataset.compoundTarget=target;
+        button.setAttribute('aria-label','将'+c.name+'添加为'+label);
+        actions.append(button);
+      }
+      entry.append(name,formula,aliases,physical,actions);
+      body.append(entry);
+    }
+    if(!body.childElementCount)body.append(element('p','names-empty','没有匹配的内置化合物，可使用分子式、SMILES 或手动摩尔质量。'));
+  }
+  $('name-search').addEventListener('input',e=>renderNames(e.target.value));
+  async function loadSmiles(manual=false){
+    if(smilesLoading)return;smilesLoading=true;smilesAttempted=true;const button=$('load-smiles');button.disabled=true;button.textContent='正在加载…';$('resolver-status').textContent='正在加载完整 SMILES 组件；化合物输入保留在本地';let timer;
+    try{
+      const module=await Promise.race([import('https://cdn.jsdelivr.net/npm/openchemlib@9.25.2/dist/openchemlib.js'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('加载超时')),12000);})]);
+      const OCL=module.Molecule?module:module.default;if(!OCL?.Molecule)throw new Error('解析组件不可用');
+      const parse=text=>{
+        let molecule;
+        try{molecule=OCL.Molecule.fromSmiles(text,{noCoordinates:true,noStereo:true,smartsMode:'smiles'});}
+        catch(_){throw new Error('无法解析 SMILES，请检查结构');}
+        const atoms=molecule.getAllAtoms();
+        if(!atoms||atoms>500)throw new Error('SMILES 为空或过长');
+        // Check composition without the geometry checks in Molecule.validate().
+        let charge=0;
+        for(let atom=0;atom<atoms;atom++){
+          if(molecule.getOccupiedValence(atom)>molecule.getMaxValence(atom))throw new Error('SMILES 含超出允许价态的原子');
+          charge+=molecule.getAtomCharge(atom);
+        }
+        if(charge!==0)throw new Error('SMILES 净电荷不为零，请填写完整盐型或手动输入摩尔质量');
+        const formula=molecule.getMolecularFormula();
+        return {formula:formula.formula,mw:formula.relativeWeight};
+      };
+      const composition=formula=>formula.match(/[A-Z][a-z]?\d*/g).sort().join(' ');
+      for(const [smiles,formula] of [['CCO','C2H6O'],['COc1ccc(Br)cc1','C7H7BrO'],['c1ccccc1','C6H6']]){
+        const parsed=parse(smiles);
+        if(composition(parsed.formula)!==composition(formula)||!Number.isFinite(parsed.mw)||parsed.mw<=0)throw new Error('SMILES 组件自检未通过');
+      }
+      C.setSmilesResolver(parse);$('resolver-status').textContent='完整 SMILES 识别已启用 · 计算在本地完成';button.textContent='SMILES 已就绪';button.disabled=true;recalculate();if(manual)toast('SMILES 识别已启用');
+    }catch(_){$('resolver-status').textContent='完整 SMILES 组件尚未加载；可用分子式、内置名称或手动摩尔质量';button.textContent='重新加载 SMILES';button.disabled=false;if(manual)toast('组件未能加载，请检查网络；其他计算仍可使用');}
+    finally{clearTimeout(timer);smilesLoading=false;}
+  }
+  renderAll();
+})();
+
+</script>
+</body>
+</html>
